@@ -102,23 +102,30 @@
 
 <body class="aqua-bg-pattern min-h-screen flex flex-col justify-between selection:bg-gold selection:text-abyss">
 
-  <!-- ==================== 設備驗證密碼遮罩 ==================== -->
+  <!-- ==================== 設備驗證遮罩（專屬 NFC 卡牌） ==================== -->
   <div id="authGate" class="fixed inset-0 z-50 bg-abyss/95 backdrop-blur-md flex items-center justify-center p-4">
     <div class="glass-gold-card rounded-3xl w-full max-w-sm p-6 space-y-4 border-gold/60 shadow-gold-strong text-center fade-slide-up">
-      <div class="text-3xl">🔐</div>
+      <div class="text-3xl">💳</div>
       <div class="space-y-1">
         <p class="font-serifDisplay text-xs tracking-[0.22em] text-gold font-bold">AQUA BARK 海櫞</p>
-        <h2 class="text-lg font-bold text-gold-light">設備驗證 / Device Access</h2>
-        <p class="text-xs text-slate-300/85">請輸入存取密碼或使用附帶 `token` 的專屬連結解鎖</p>
+        <h2 class="text-lg font-bold text-gold-light">NFC 卡牌驗證 / NFC Access</h2>
+        <p class="text-xs text-slate-300/85">請使用專屬的 NFC 卡牌感應解鎖（關閉或重新開啟分頁後需重新驗證）</p>
       </div>
-      <div class="space-y-2.5 text-left">
-        <input id="tokenInput" type="password" autocomplete="off" placeholder="Enter access token..."
+
+      <button type="button" onclick="startNfcScan()" class="btn-champagne w-full py-3 rounded-xl text-sm tracking-wider">
+        感應專屬 NFC 卡牌
+      </button>
+
+      <div class="space-y-2 text-left">
+        <input id="tokenInput" type="password" autocomplete="off" placeholder="或貼上 / 讀取 NFC 卡牌憑證..."
                onkeydown="if(event.key==='Enter') checkToken()"
                class="w-full px-3.5 py-2.5 rounded-xl bg-deepsea/90 border border-gold/40 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold" />
-        <p id="authError" class="hidden text-xs text-rose-400 font-medium">驗證失敗，請檢查密碼或連結參數是否正確。</p>
+        <p id="nfcStatus" class="text-xs text-sky-300 min-h-[16px]"></p>
+        <p id="authError" class="hidden text-xs text-rose-400 font-medium">NFC 卡牌驗證失敗，請使用專屬的 NFC 卡牌。</p>
       </div>
-      <button onclick="checkToken()" class="btn-champagne w-full py-3 rounded-xl text-sm tracking-wider">
-        驗證並進入 / Unlock
+
+      <button type="button" onclick="checkToken()" class="w-full py-2.5 rounded-xl border border-gold/40 bg-deepsea/85 text-gold-light hover:border-gold text-xs font-bold tracking-wider transition">
+        確認卡牌憑證解鎖
       </button>
     </div>
   </div>
@@ -472,13 +479,19 @@
 
   <!-- ==================== 核心邏輯與三大題型各 200 題引擎 ==================== -->
   <script>
-    // ---------------- 設備驗證密碼設定（關閉分頁或重新開啟一律需重新驗證） ----------------
+    // ---------------- 設備驗證設定（專屬 NFC 卡牌・關閉或重新開啟分頁一律需重新驗證） ----------------
     const VALID_TOKENS = ["aqua-bark-k9m4-p7x2-v8q5-07"];
     const AUTH_STORAGE_KEY = "aquabark_token";
+    let activeNfcAbortController = null;
 
     function getUrlParam(name) {
       const params = new URLSearchParams(window.location.search);
       return params.get(name);
+    }
+
+    function setNfcStatus(msg) {
+      const statusDom = document.getElementById("nfcStatus");
+      if (statusDom) statusDom.textContent = msg || "";
     }
 
     function lockAuthGate(clearError = true) {
@@ -486,19 +499,34 @@
         sessionStorage.removeItem(AUTH_STORAGE_KEY);
         localStorage.removeItem(AUTH_STORAGE_KEY);
       } catch (e) {}
+
+      if (activeNfcAbortController) {
+        try {
+          activeNfcAbortController.abort();
+        } catch (e) {}
+        activeNfcAbortController = null;
+      }
+
       const gate = document.getElementById("authGate");
       const inputDom = document.getElementById("tokenInput");
       const errDom = document.getElementById("authError");
       if (gate) gate.classList.remove("hidden");
       if (inputDom) inputDom.value = "";
       if (errDom && clearError) errDom.classList.add("hidden");
+      setNfcStatus("");
     }
 
     function stripTokenFromUrl() {
       try {
         const url = new URL(window.location.href);
-        if (url.searchParams.has("token")) {
-          url.searchParams.delete("token");
+        let changed = false;
+        ["token", "nfc"].forEach((key) => {
+          if (url.searchParams.has(key)) {
+            url.searchParams.delete(key);
+            changed = true;
+          }
+        });
+        if (changed) {
           const nextSearch = url.searchParams.toString();
           const nextUrl = url.pathname + (nextSearch ? "?" + nextSearch : "") + url.hash;
           window.history.replaceState({}, document.title, nextUrl);
@@ -507,36 +535,107 @@
     }
 
     function unlockAuthGate() {
+      if (activeNfcAbortController) {
+        try {
+          activeNfcAbortController.abort();
+        } catch (e) {}
+        activeNfcAbortController = null;
+      }
+
       const gate = document.getElementById("authGate");
       const errDom = document.getElementById("authError");
       if (gate) gate.classList.add("hidden");
       if (errDom) errDom.classList.add("hidden");
+      setNfcStatus("");
       stripTokenFromUrl();
+    }
+
+    function verifyCandidateToken(candidate) {
+      const clean = (candidate || "").trim();
+      const errDom = document.getElementById("authError");
+      if (clean && VALID_TOKENS.includes(clean)) {
+        unlockAuthGate();
+        return true;
+      }
+      if (errDom) errDom.classList.remove("hidden");
+      return false;
     }
 
     function checkToken() {
       const inputDom = document.getElementById("tokenInput");
+      const typedToken = inputDom && inputDom.value ? inputDom.value.trim() : "";
+      const urlToken = (getUrlParam("token") || getUrlParam("nfc") || "").trim();
+      verifyCandidateToken(typedToken || urlToken);
+    }
+
+    function extractTokenFromNdefMessage(message) {
+      const decoder = new TextDecoder();
+      for (const record of message.records || []) {
+        let rawText = "";
+        if (record.recordType === "text" && record.data) {
+          const bytes = new Uint8Array(record.data.buffer || record.data);
+          const langLen = bytes[0] & 0x3f;
+          rawText = decoder.decode(bytes.slice(1 + langLen)).trim();
+        } else if (record.recordType === "url" && record.data) {
+          rawText = decoder.decode(record.data).trim();
+        } else if (record.data) {
+          rawText = decoder.decode(record.data).trim();
+        }
+
+        if (!rawText) continue;
+
+        try {
+          const parsed = new URL(rawText);
+          const paramToken = parsed.searchParams.get("token") || parsed.searchParams.get("nfc");
+          if (paramToken) return paramToken.trim();
+        } catch (e) {}
+
+        return rawText;
+      }
+      return "";
+    }
+
+    async function startNfcScan() {
       const errDom = document.getElementById("authError");
-      const typedToken = (inputDom && inputDom.value ? inputDom.value : "").trim();
-      const urlToken = (getUrlParam("token") || "").trim();
-      const candidateToken = typedToken || urlToken;
-      if (VALID_TOKENS.includes(candidateToken)) {
-        unlockAuthGate();
-      } else {
-        if (errDom) errDom.classList.remove("hidden");
+      if (errDom) errDom.classList.add("hidden");
+
+      if (!("NDEFReader" in window)) {
+        setNfcStatus("此瀏覽器不支援直接 NFC 感應，請使用支援 Web NFC 的裝置或貼上卡牌憑證。");
+        return;
+      }
+
+      try {
+        if (activeNfcAbortController) {
+          activeNfcAbortController.abort();
+        }
+        activeNfcAbortController = new AbortController();
+
+        const ndef = new NDEFReader();
+        await ndef.scan({ signal: activeNfcAbortController.signal });
+        setNfcStatus("請將專屬 NFC 卡牌靠近裝置感應區...");
+
+        ndef.onreading = (event) => {
+          const tokenFromCard = extractTokenFromNdefMessage(event.message);
+          const inputDom = document.getElementById("tokenInput");
+          if (inputDom && tokenFromCard) {
+            inputDom.value = tokenFromCard;
+          }
+          verifyCandidateToken(tokenFromCard);
+        };
+
+        ndef.onreadingerror = () => {
+          setNfcStatus("讀取 NFC 卡牌失敗，請重新靠近感應區。");
+        };
+      } catch (err) {
+        setNfcStatus("無法啟動 NFC 感應，請確認已開啟 NFC 權限或改用憑證輸入。");
       }
     }
 
     function initAuth() {
       lockAuthGate(true);
-      const urlTk = (getUrlParam("token") || "").trim();
+      const urlTk = (getUrlParam("token") || getUrlParam("nfc") || "").trim();
       if (!urlTk) return;
-      if (VALID_TOKENS.includes(urlTk)) {
-        unlockAuthGate();
-      } else {
-        const errDom = document.getElementById("authError");
-        if (errDom) errDom.classList.remove("hidden");
-      }
+      verifyCandidateToken(urlTk);
     }
 
     window.addEventListener("pageshow", (event) => {
