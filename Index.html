@@ -102,6 +102,27 @@
 
 <body class="aqua-bg-pattern min-h-screen flex flex-col justify-between selection:bg-gold selection:text-abyss">
 
+  <!-- ==================== 設備驗證密碼遮罩 ==================== -->
+  <div id="authGate" class="fixed inset-0 z-50 bg-abyss/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-gold-card rounded-3xl w-full max-w-sm p-6 space-y-4 border-gold/60 shadow-gold-strong text-center fade-slide-up">
+      <div class="text-3xl">🔐</div>
+      <div class="space-y-1">
+        <p class="font-serifDisplay text-xs tracking-[0.22em] text-gold font-bold">AQUA BARK 海櫞</p>
+        <h2 class="text-lg font-bold text-gold-light">設備驗證 / Device Access</h2>
+        <p class="text-xs text-slate-300/85">請輸入存取密碼或使用附帶 `token` 的專屬連結解鎖</p>
+      </div>
+      <div class="space-y-2.5 text-left">
+        <input id="tokenInput" type="password" autocomplete="off" placeholder="Enter access token..."
+               onkeydown="if(event.key==='Enter') checkToken()"
+               class="w-full px-3.5 py-2.5 rounded-xl bg-deepsea/90 border border-gold/40 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-gold" />
+        <p id="authError" class="hidden text-xs text-rose-400 font-medium">驗證失敗，請檢查密碼或連結參數是否正確。</p>
+      </div>
+      <button onclick="checkToken()" class="btn-champagne w-full py-3 rounded-xl text-sm tracking-wider">
+        驗證並進入 / Unlock
+      </button>
+    </div>
+  </div>
+
   <!-- 背景裝飾水波紋 SVG -->
   <div class="fixed inset-0 pointer-events-none opacity-20 z-0 overflow-hidden">
     <svg class="w-full h-full" viewBox="0 0 800 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -388,9 +409,9 @@
       <div class="space-y-2">
         <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideRuleHeading">一、基本玩法（適合 3–15 人）</h3>
         <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="guideRuleBody">
-          1. 3–15 位玩家圍成一圈，點擊開始後螢幕會顯示一個主題題目（例如「有兩個字嘅食物」）。<br>
-          2. 持有手機的玩家必須大聲講出一個符合題目要求、且不與前面重複的答案，然後按「下一個」並立即將手機傳給下一位玩家。<br>
-          3. 倒數計時結束、炸彈引爆的一刻，手機在誰手上誰就落敗受罰！
+1. 3–15 位玩家圍成一圈，點擊開始後螢幕會顯示一個主題題目（例如「有兩個字嘅食物」）。<br>
+2. 持有手機的玩家必須大聲講出一個符合題目要求、且不與前面重複的答案，然後按「下一個」並立即將手機傳給下一位玩家。<br>
+3. 倒數計時結束、炸彈引爆的一刻，手機在誰手上誰就落敗受罰！
         </p>
       </div>
 
@@ -420,19 +441,19 @@
           <div class="p-3 rounded-xl bg-deepsea/80 border border-gold/25">
             <span class="font-bold text-rose-300">🤫 <span data-i18n="guideC1Title">1. 損友爆料型</span></span>
             <p class="text-slate-300 mt-1 leading-relaxed" data-i18n="guideC1Desc">
-              專攻朋友間互相「出賣」與八卦，講得愈真愈爆笑，最易引起全場起哄！涵蓋「感情八卦」（前度缺點、擇偶 Red Flag、暗戀舉動）、「生活黑歷史」（飲醉瘀事、手機相簿秘密、呃屋企人藉口）及「即場指認」（重色輕友、最易閃婚，講完人名即刻傳機冇得解釋）。
+              專攻朋友間互相「出賣」與八卦，講得愈真愈爆笑！涵蓋「感情八卦」（前度缺點、擇偶 Red Flag、暗戀舉動）、「生活黑歷史」（飲醉瘀事、手機相簿秘密、呃屋企人藉口）及「即場指認」（重色輕友、最易閃婚，講完人名即刻傳機冇得解釋）。
             </p>
           </div>
           <div class="p-3 rounded-xl bg-deepsea/80 border border-gold/25">
             <span class="font-bold text-sky-300">🧠 <span data-i18n="guideC2Title">2. 情境處境型</span></span>
             <p class="text-slate-300 mt-1 leading-relaxed" data-i18n="guideC2Desc">
-              沒有標準答案，考驗創意與「駁嘴」反應，全場大家一起做裁判決定過唔過關！涵蓋「求生困境」（去廁所冇紙巾點算、同曖昧對象食飯攝牙罅、考試唔識寫）及「社交日常」（推掉約會藉口、街頭撞到唔想打招呼嘅人、月底慳錢法）。
+              沒有標準答案，考驗創意與「駁嘴」反應，全場一起做裁判決定過唔過關！涵蓋「求生困境」（去廁所冇紙巾點算、同曖昧對象食飯攝牙罅、考試唔識寫）及「社交日常」（推掉約會藉口、街頭撞到唔想打招呼嘅人、月底慳錢法）。
             </p>
           </div>
           <div class="p-3 rounded-xl bg-deepsea/80 border border-gold/25">
             <span class="font-bold text-amber-300">🔥 <span data-i18n="guideC3Title">3. 貼地潮流與字數限制型</span></span>
             <p class="text-slate-300 mt-1 leading-relaxed" data-i18n="guideC3Desc">
-              將日常最熟悉的流行文化加上精準字數限制，一緊張反而容易「腦空白」講唔出，反差感極大！涵蓋「潮流娛樂」（四個字廣東歌名、兩個字香港藝人／YouTuber、Netflix 劇集）及「日常消費」（三個字連鎖茶飲店、日本旅行必買、IG Story 常見打卡）。
+              將日常最熟悉的流行文化加上精準字數限制，一緊張反而容易「腦空白」講唔出！涵蓋「潮流娛樂」（四個字廣東歌名、兩個字香港藝人／YouTuber、Netflix 劇集）及「日常消費」（三個字連鎖茶飲店、日本旅行必買、IG Story 常見打卡）。
             </p>
           </div>
         </div>
@@ -451,6 +472,81 @@
 
   <!-- ==================== 核心邏輯與三大題型各 200 題引擎 ==================== -->
   <script>
+    // ---------------- 設備驗證密碼設定（關閉分頁或重新開啟一律需重新驗證） ----------------
+    const VALID_TOKENS = ["aqua-bark-k9m4-p7x2-v8q5-07"];
+    const AUTH_STORAGE_KEY = "aquabark_token";
+
+    function getUrlParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name);
+    }
+
+    function lockAuthGate(clearError = true) {
+      try {
+        sessionStorage.removeItem(AUTH_STORAGE_KEY);
+        localStorage.removeItem(AUTH_STORAGE_KEY);
+      } catch (e) {}
+      const gate = document.getElementById("authGate");
+      const inputDom = document.getElementById("tokenInput");
+      const errDom = document.getElementById("authError");
+      if (gate) gate.classList.remove("hidden");
+      if (inputDom) inputDom.value = "";
+      if (errDom && clearError) errDom.classList.add("hidden");
+    }
+
+    function stripTokenFromUrl() {
+      try {
+        const url = new URL(window.location.href);
+        if (url.searchParams.has("token")) {
+          url.searchParams.delete("token");
+          const nextSearch = url.searchParams.toString();
+          const nextUrl = url.pathname + (nextSearch ? "?" + nextSearch : "") + url.hash;
+          window.history.replaceState({}, document.title, nextUrl);
+        }
+      } catch (e) {}
+    }
+
+    function unlockAuthGate() {
+      const gate = document.getElementById("authGate");
+      const errDom = document.getElementById("authError");
+      if (gate) gate.classList.add("hidden");
+      if (errDom) errDom.classList.add("hidden");
+      stripTokenFromUrl();
+    }
+
+    function checkToken() {
+      const inputDom = document.getElementById("tokenInput");
+      const errDom = document.getElementById("authError");
+      const typedToken = (inputDom && inputDom.value ? inputDom.value : "").trim();
+      const urlToken = (getUrlParam("token") || "").trim();
+      const candidateToken = typedToken || urlToken;
+      if (VALID_TOKENS.includes(candidateToken)) {
+        unlockAuthGate();
+      } else {
+        if (errDom) errDom.classList.remove("hidden");
+      }
+    }
+
+    function initAuth() {
+      lockAuthGate(true);
+      const urlTk = (getUrlParam("token") || "").trim();
+      if (!urlTk) return;
+      if (VALID_TOKENS.includes(urlTk)) {
+        unlockAuthGate();
+      } else {
+        const errDom = document.getElementById("authError");
+        if (errDom) errDom.classList.remove("hidden");
+      }
+    }
+
+    window.addEventListener("pageshow", (event) => {
+      if (event.persisted) {
+        initAuth();
+      }
+    });
+    window.addEventListener("pagehide", () => lockAuthGate(true));
+    window.addEventListener("beforeunload", () => lockAuthGate(true));
+
     // 1. 路徑顯示處理
     (function initRouteDisplay() {
       const path = window.location.pathname;
@@ -572,7 +668,7 @@
         guideRuleBody: '1. 3–15 位玩家围成一圈，点击开始后屏幕会显示一个主题题目（例如“有两个字的食物”）。\n2. 持有手机的玩家必须大声说出一个符合题目要求、且不与前面重复的答案，然后按“下一个”并立即将手机传给下一位玩家。\n3. 倒数计时结束、炸弹引爆的一刻，手机在谁手上谁就落败受罚！',
         guideModeHeading: '二、两种计时模式',
         guideM1Title: '倒数模式（30秒 / 45秒 / 60秒 / 75秒 / 90秒）',
-        guideM1Desc: '自选整局总倒数时间，大家在总时限内快速轮流接龙传机，时间一到全场引爆。',
+        guideM1Desc: '自选整局总倒数时间，大家在总时限内快速轮流传机，时间一到全场引爆。',
         guideM2Title: '开放式（每人 5 秒极速接龙）',
         guideM2Desc: '不设整局总上限，但每位玩家只有 5 秒思考时间！成功答到必须立即按“下一个”，计时器会瞬间重置为 5 秒交给下一位玩家，超时即爆。',
         guideCatHeading: '三、三大爆笑题型',
@@ -956,7 +1052,6 @@
     // 12. 三大題型 × 各 200 題完整題庫生成器（繁體 / 簡體 / English）
     const coreQuestionBank = {
       gossip: [
-        // 感情八卦
         { tag: { tc: '感情八卦', sc: '感情八卦', en: 'Dating Gossip' }, tc: '前度最令你頂唔順嘅一個缺點', sc: '前任最让你受不了的一个缺点', en: 'One flaw of an ex you couldn’t stand' },
         { tag: { tc: '感情八卦', sc: '感情八卦', en: 'Dating Gossip' }, tc: '揀男／女朋友嘅絕對 Red Flag（扣分位）', sc: '选男／女朋友的绝对 Red Flag（扣分点）', en: 'An instant dating red flag' },
         { tag: { tc: '感情八卦', sc: '感情八卦', en: 'Dating Gossip' }, tc: '暗戀一個人嗰陣會偷偷做嘅舉動', sc: '暗恋一个人时会偷偷做的举动', en: 'Something people secretly do when crushing on someone' },
@@ -967,7 +1062,6 @@
         { tag: { tc: '感情八卦', sc: '感情八卦', en: 'Dating Gossip' }, tc: '曖昧期最令人心跳加速嘅小動作', sc: '暧昧期最令人心跳加速的小动作', en: 'A subtle move that gives butterflies during the talking stage' },
         { tag: { tc: '感情八卦', sc: '感情八卦', en: 'Dating Gossip' }, tc: '渣男／渣女最常用嘅經典語錄', sc: '渣男／渣女最常用的经典语录', en: 'A classic line used by a player' },
         { tag: { tc: '感情八卦', sc: '感情八卦', en: 'Dating Gossip' }, tc: '拍拖後先發現對方有嘅奇怪生活習慣', sc: '谈恋爱后才发现对方有的奇怪生活习惯', en: 'A weird habit you only notice after moving in together' },
-        // 生活黑歷史
         { tag: { tc: '生活黑歷史', sc: '生活黑历史', en: 'Embarrassing Fails' }, tc: '飲醉酒做過最瘀／最失控嘅一件事', sc: '喝醉酒做过最糗／最失控的一件事', en: 'An embarrassing thing people do when drunk' },
         { tag: { tc: '生活黑歷史', sc: '生活黑历史', en: 'Embarrassing Fails' }, tc: '手機相簿入面最唔見得光嘅相片類型', sc: '手机相册里面最见不得光的照片类型', en: 'A type of photo you hide in your camera roll' },
         { tag: { tc: '生活黑歷史', sc: '生活黑历史', en: 'Embarrassing Fails' }, tc: '細個講大話呃屋企人嘅經典藉口', sc: '小时候撒谎骗家人的经典借口', en: 'A classic lie told to parents growing up' },
@@ -976,7 +1070,6 @@
         { tag: { tc: '生活黑歷史', sc: '生活黑历史', en: 'Embarrassing Fails' }, tc: '細個做過最中二病／以為自己好型嘅行為', sc: '小时候做过最中二病／以为自己很帅的行为', en: 'Something cringey you thought was cool as a teenager' },
         { tag: { tc: '生活黑歷史', sc: '生活黑历史', en: 'Embarrassing Fails' }, tc: '網購中伏買過最廢嘅垃圾產品', sc: '网购踩雷买过最废的垃圾产品', en: 'A useless impulse purchase you regret buying online' },
         { tag: { tc: '生活黑歷史', sc: '生活黑历史', en: 'Embarrassing Fails' }, tc: '偷懶唔想返工／返學用過嘅假病藉口', sc: '偷懒不想上班／上学用过的假病借口', en: 'A fake sick excuse used to skip work or class' },
-        // 即場指認（講完人名即刻傳機，冇時間解釋）
         { tag: { tc: '即場指認', sc: '现场指认', en: 'Instant Point-Out' }, tc: '【即場指認】在場邊個最易「重色輕友」？（講人名即傳！）', sc: '【现场指认】在场谁最容易“重色轻友”？（说人名即传！）', en: '[Point Out] Who here ditches friends for a crush? (Name & pass!)' },
         { tag: { tc: '即場指認', sc: '现场指认', en: 'Instant Point-Out' }, tc: '【即場指認】在場邊個最有機會閃婚？（講人名即傳！）', sc: '【现场指认】在场谁最有机会闪婚？（说人名即传！）', en: '[Point Out] Who here is most likely to get married impulsively? (Name & pass!)' },
         { tag: { tc: '即場指認', sc: '现场指认', en: 'Instant Point-Out' }, tc: '【即場指認】在場邊個飲醉酒之後最難搞？（講人名即傳！）', sc: '【现场指认】在场谁喝醉酒之后最难搞？（说人名即传！）', en: '[Point Out] Who here is the wildest lightweight after drinks? (Name & pass!)' },
@@ -987,7 +1080,6 @@
         { tag: { tc: '即場指認', sc: '现场指认', en: 'Instant Point-Out' }, tc: '【即場指認】在場邊個最可能同前度復合？（講人名即傳！）', sc: '【现场指认】在场谁最可能跟前任复合？（说人名即传！）', en: '[Point Out] Who here is most likely to text their ex tonight? (Name & pass!)' }
       ],
       scenario: [
-        // 求生困境
         { tag: { tc: '求生困境', sc: '求生困境', en: 'Survival Dilemma' }, tc: '去公廁大便先發現冇紙巾可以點算？', sc: '去公厕大号才发现没纸巾怎么办？', en: 'What do you do when you realize the public restroom has zero toilet paper?' },
         { tag: { tc: '求生困境', sc: '求生困境', en: 'Survival Dilemma' }, tc: '同曖昧對象食飯發現自己攝牙罅點算？', sc: '跟暧昧对象吃饭发现自己塞牙怎么办？', en: 'How do you handle having food stuck in your teeth on a first date?' },
         { tag: { tc: '求生困境', sc: '求生困境', en: 'Survival Dilemma' }, tc: '考試仲有 5 分鐘交卷但完全唔識寫點算？', sc: '考试还有 5 分钟交卷但完全不会写怎么办？', en: 'What do you do with 5 minutes left on an exam you know nothing about?' },
@@ -996,7 +1088,6 @@
         { tag: { tc: '求生困境', sc: '求生困境', en: 'Survival Dilemma' }, tc: '手機得返 1% 電但仲未返到屋企又冇尿袋點算？', sc: '手机只剩 1% 电但还没回到家又没充电宝怎么办？', en: 'How do you survive getting home with 1% phone battery and no charger?' },
         { tag: { tc: '求生困境', sc: '求生困境', en: 'Survival Dilemma' }, tc: '行街行到一半隻鞋突然甩底／斷跟點算？', sc: '逛街逛到一半鞋子突然掉底／断跟怎么办？', en: 'What do you do when your shoe sole breaks off mid-commute?' },
         { tag: { tc: '求生困境', sc: '求生困境', en: 'Survival Dilemma' }, tc: '食完飯埋單先發現銀包同手機都冇帶點算？', sc: '吃完饭买单才发现钱包和手机都没带怎么办？', en: 'What do you do after eating when you realize you left both wallet and phone at home?' },
-        // 社交日常
         { tag: { tc: '社交日常', sc: '社交日常', en: 'Social Hacks' }, tc: '臨時推掉唔想去嘅約會／飯局嘅萬能藉口', sc: '临时推掉不想去的约会／饭局的万能借口', en: 'A believable last-minute excuse to cancel plans you don’t want to attend' },
         { tag: { tc: '社交日常', sc: '社交日常', en: 'Social Hacks' }, tc: '喺街遠處撞到唔想打招呼嘅熟人會點做？', sc: '在街上远处碰到不想打招呼的熟人会怎么做？', en: 'A smooth move to avoid saying hi to someone you spot across the street' },
         { tag: { tc: '社交日常', sc: '社交日常', en: 'Social Hacks' }, tc: '月底戶口得返一百蚊嘅極限慳錢生存法', sc: '月底账户只剩一百块的极限省钱生存法', en: 'An extreme broke-student survival hack at the end of the month' },
@@ -1007,7 +1098,6 @@
         { tag: { tc: '社交日常', sc: '社交日常', en: 'Social Hacks' }, tc: '喺 K 房唔想唱歌又唔想顯得唔合群可以做咩？', sc: '在 KTV 不想唱歌又不想显得不合群可以做什么？', en: 'What to do at karaoke when you don’t want to sing' }
       ],
       trend: [
-        // 潮流娛樂
         { tag: { tc: '潮流娛樂', sc: '潮流娱乐', en: 'Pop Culture' }, tc: '四個字嘅廣東歌歌名', sc: '四个字的经典粤语／华语歌名', en: 'A 4-word song title' },
         { tag: { tc: '潮流娛樂', sc: '潮流娱乐', en: 'Pop Culture' }, tc: '兩個字嘅香港 YouTuber 或藝人名', sc: '两个字的艺人或网红名字', en: 'A 2-word celebrity or YouTuber name' },
         { tag: { tc: '潮流娛樂', sc: '潮流娱乐', en: 'Pop Culture' }, tc: 'Netflix 上面睇過嘅劇集或電影名', sc: 'Netflix 上面看过的剧集或电影名', en: 'A Netflix original show or movie' },
@@ -1016,7 +1106,6 @@
         { tag: { tc: '潮流娛樂', sc: '潮流娱乐', en: 'Pop Culture' }, tc: '兩個字嘅韓國男團／女團名', sc: '两个字的韩国男团／女团名', en: 'A K-pop group name' },
         { tag: { tc: '潮流娛樂', sc: '潮流娱乐', en: 'Pop Culture' }, tc: '近年香港／網絡最興嘅四字潮語或梗', sc: '近年网络最火的四字流行语或热梗', en: 'A trending internet slang phrase or meme' },
         { tag: { tc: '潮流娛樂', sc: '潮流娱乐', en: 'Pop Culture' }, tc: '三個字嘅香港男歌手或女歌手', sc: '三个字的华语男歌手或女歌手', en: 'A famous singer’s full name' },
-        // 日常消費
         { tag: { tc: '日常消費', sc: '日常消费', en: 'Everyday Brands' }, tc: '三個字嘅連鎖店或手搖茶飲店名', sc: '三个字的连锁店或手摇茶饮店名', en: 'A chain bubble tea or coffee shop brand' },
         { tag: { tc: '日常消費', sc: '日常消费', en: 'Everyday Brands' }, tc: '去日本旅行（藥妝／便利店）必買嘅嘢', sc: '去日本旅行（药妆／便利店）必买的东西', en: 'A must-buy item when traveling to Japan' },
         { tag: { tc: '日常消費', sc: '日常消费', en: 'Everyday Brands' }, tc: 'IG Story 最常見嘅朋友打卡內容', sc: '朋友圈／IG Story 最常见的朋友打卡内容', en: 'A cliché Instagram Story post everyone uploads' },
@@ -1028,7 +1117,6 @@
       ]
     };
 
-    // 組合擴充生成器：為三大題型各自生成滿 200 條貼地且高可玩性的題目
     const categoryExpansion = {
       gossip: {
         tag: { tc: '損友爆料', sc: '损友爆料', en: 'Friend Expose' },
@@ -1138,6 +1226,7 @@
 
     // 初始化頁面
     window.addEventListener('DOMContentLoaded', () => {
+      initAuth();
       setLanguage('tc');
       selectTimerMode('countdown');
       selectDuration(45);
