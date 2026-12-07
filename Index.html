@@ -1,1 +1,1148 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AQUA BARK 海櫞 | Word Chain Bomb (/aquaparty07)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC/SC + Cinzel + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            abyss: '#040D1A',
+            deepsea: '#07172E',
+            oceancard: '#0C2342',
+            gold: {
+              light: '#F7E7B4',
+              DEFAULT: '#D4AF37',
+              dark: '#9E7B1C',
+            }
+          },
+          fontFamily: {
+            serifDisplay: ['"Cinzel"', '"Noto Serif TC"', '"Noto Serif SC"', 'serif'],
+            sansBody: ['"Inter"', '"Noto Sans TC"', '"Noto Sans SC"', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 24px rgba(212, 175, 55, 0.28)',
+            'gold-strong': '0 0 36px rgba(212, 175, 55, 0.48)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #040D1A;
+      color: #F8FAFC;
+      font-family: 'Inter', 'Noto Sans TC', 'Noto Sans SC', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 深海藍星輝與水波紋質感（與 /aquaparty01 保持家族一致性） */
+    .aqua-bg-pattern {
+      background:
+        radial-gradient(circle at 50% 0%, rgba(212, 175, 55, 0.14) 0%, transparent 55%),
+        radial-gradient(circle at 85% 85%, rgba(14, 58, 110, 0.35) 0%, transparent 60%),
+        linear-gradient(180deg, #040D1A 0%, #07172E 50%, #040D1A 100%);
+    }
+
+    /* 玻璃擬態金邊卡片 */
+    .glass-gold-card {
+      background: linear-gradient(145deg, rgba(14, 37, 68, 0.86), rgba(6, 19, 38, 0.94));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(247, 231, 180, 0.18);
+    }
+
+    /* 香檳金漸層按鈕 */
+    .btn-champagne {
+      background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #B08922 100%);
+      color: #051124;
+      font-weight: 700;
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.35);
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-champagne:active {
+      transform: scale(0.97);
+    }
+
+    /* 畫面切換浮現動畫 */
+    .fade-slide-up {
+      animation: fadeSlideUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* 炸彈脈衝警告動畫 */
+    .bomb-pulse {
+      animation: bombPulse 0.45s infinite alternate ease-in-out;
+    }
+    @keyframes bombPulse {
+      from { transform: scale(1); box-shadow: 0 0 18px rgba(244, 63, 94, 0.4); }
+      to { transform: scale(1.03); box-shadow: 0 0 36px rgba(244, 63, 94, 0.85); }
+    }
+
+    ::-webkit-scrollbar { width: 5px; }
+    ::-webkit-scrollbar-track { background: #040D1A; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.4); border-radius: 9999px; }
+  </style>
+</head>
+
+<body class="aqua-bg-pattern min-h-screen flex flex-col justify-between selection:bg-gold selection:text-abyss">
+
+  <!-- 背景裝飾水波紋 SVG -->
+  <div class="fixed inset-0 pointer-events-none opacity-20 z-0 overflow-hidden">
+    <svg class="w-full h-full" viewBox="0 0 800 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="400" cy="240" r="280" stroke="#D4AF37" stroke-width="0.8" stroke-dasharray="6 6"/>
+      <circle cx="400" cy="240" r="380" stroke="#D4AF37" stroke-width="0.5"/>
+      <circle cx="400" cy="240" r="490" stroke="#D4AF37" stroke-width="0.4" stroke-dasharray="3 9"/>
+      <path d="M-50 920 Q 200 860 400 920 T 850 920" stroke="#D4AF37" stroke-width="0.7"/>
+      <path d="M-50 960 Q 200 900 400 960 T 850 960" stroke="#D4AF37" stroke-width="0.5"/>
+    </svg>
+  </div>
+
+  <!-- 置頂導覽列：返回 www.aqua-bark.com + /aquaparty07 標識 + 說明按鈕 + 三語切換 + 音效開關 -->
+  <header class="sticky top-0 z-40 bg-abyss/90 backdrop-blur-md border-b border-gold/25 px-3 py-2.5">
+    <div class="max-w-lg mx-auto flex items-center justify-between gap-1.5">
+      <!-- 返回官網按鈕 -->
+      <a href="https://www.aqua-bark.com" target="_blank" rel="noopener noreferrer"
+         class="inline-flex items-center gap-1 text-xs text-gold-light hover:text-gold transition px-2.5 py-1.5 rounded-full border border-gold/30 bg-deepsea/80 shrink-0">
+        <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
+        </svg>
+        <span data-i18n="backHome">官網</span>
+      </a>
+
+      <!-- 中央品牌與路徑標識 -->
+      <div class="flex flex-col items-center text-center">
+        <span class="font-serifDisplay text-xs sm:text-sm tracking-[0.18em] text-gold font-bold">AQUA BARK 海櫞</span>
+        <span id="routeBadge" class="text-[10px] tracking-widest text-gold-light/60 font-mono">/aquaparty07</span>
+      </div>
+
+      <!-- 右側：說明按鈕 + 繁/簡/英切換 + 靜音 -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button onclick="openGuideModal()"
+                class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-gold/45 bg-gold/15 text-gold-light hover:bg-gold/25 text-xs font-medium transition">
+          <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/>
+          </svg>
+          <span data-i18n="guideBtn">說明</span>
+        </button>
+
+        <div class="flex rounded-full bg-deepsea border border-gold/30 p-0.5 text-[11px] font-medium">
+          <button onclick="setLanguage('tc')" id="lang-tc" class="px-1.5 py-1 rounded-full transition">繁</button>
+          <button onclick="setLanguage('sc')" id="lang-sc" class="px-1.5 py-1 rounded-full transition">简</button>
+          <button onclick="setLanguage('en')" id="lang-en" class="px-1.5 py-1 rounded-full transition">EN</button>
+        </div>
+
+        <button onclick="toggleSound()" id="soundBtn" aria-label="Toggle Sound"
+                class="p-1.5 rounded-full border border-gold/30 bg-deepsea text-gold-light hover:text-gold">
+          <svg id="iconSoundOn" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+          </svg>
+          <svg id="iconSoundOff" class="w-3.5 h-3.5 hidden text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主內容容器 -->
+  <main class="relative z-10 flex-1 w-full max-w-lg mx-auto px-4 py-5 flex flex-col">
+
+    <!-- 標題徽章區 -->
+    <div class="text-center mb-5">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gold/40 bg-gold/10 text-gold-light text-xs tracking-widest mb-2">
+        <span>CARD 07</span>
+        <span>•</span>
+        <span>3–15 PLAYERS PASS-THE-BOMB</span>
+      </div>
+      <h1 class="font-serifDisplay text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold-light via-gold to-gold-light tracking-wide"
+          data-i18n="gameTitle">
+        文字接龍・極限傳炸彈
+      </h1>
+      <p class="text-xs text-slate-300/80 mt-1" data-i18n="gameSubtitle">
+        3–15 人圍圈輪流搶答傳機，計時歸零一刻部機喺邊個手就輸！
+      </p>
+    </div>
+
+    <!-- ==================== 畫面一：模式與題型設定 ==================== -->
+    <section id="setupScreen" class="space-y-4 fade-slide-up">
+
+      <!-- 步驟 1：選擇計時模式（倒數模式 vs 開放式每人 5 秒） -->
+      <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">1</span>
+            <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step1Title">選擇計時模式</h2>
+          </div>
+          <span class="text-[11px] font-mono text-gold/75">3–15 PLAYERS</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="selectTimerMode('countdown')" id="tmode-countdown"
+                  class="p-3.5 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-sm transition flex flex-col items-center gap-1 shadow-gold-glow">
+            <span class="text-xl">💣</span>
+            <span data-i18n="modeCountdownTitle">倒數模式</span>
+            <span class="text-[11px] font-normal text-slate-300" data-i18n="modeCountdownSub">總時限內輪流傳機</span>
+          </button>
+
+          <button onclick="selectTimerMode('open5s')" id="tmode-open5s"
+                  class="p-3.5 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-sm hover:border-gold/70 transition flex flex-col items-center gap-1">
+            <span class="text-xl">⚡</span>
+            <span data-i18n="modeOpenTitle">開放式（每人 5 秒）</span>
+            <span class="text-[11px] font-normal text-slate-400" data-i18n="modeOpenSub">答中按「下一個」重計 5s</span>
+          </button>
+        </div>
+
+        <!-- 倒數模式專屬時間選項：30秒、45秒、60秒、75秒、90秒 -->
+        <div id="durationPickerBox" class="pt-2 border-t border-gold/20">
+          <p class="text-xs text-slate-300 mb-2" data-i18n="selectDurationLabel">選擇倒數總時間：</p>
+          <div class="grid grid-cols-5 gap-1.5">
+            <button onclick="selectDuration(30)" id="dur-30" class="dur-btn py-2 rounded-lg border border-gold/30 bg-deepsea/70 text-xs font-mono font-bold text-slate-300">30s</button>
+            <button onclick="selectDuration(45)" id="dur-45" class="dur-btn py-2 rounded-lg border-2 border-gold bg-gold/20 text-xs font-mono font-bold text-gold-light">45s</button>
+            <button onclick="selectDuration(60)" id="dur-60" class="dur-btn py-2 rounded-lg border border-gold/30 bg-deepsea/70 text-xs font-mono font-bold text-slate-300">60s</button>
+            <button onclick="selectDuration(75)" id="dur-75" class="dur-btn py-2 rounded-lg border border-gold/30 bg-deepsea/70 text-xs font-mono font-bold text-slate-300">75s</button>
+            <button onclick="selectDuration(90)" id="dur-90" class="dur-btn py-2 rounded-lg border border-gold/30 bg-deepsea/70 text-xs font-mono font-bold text-slate-300">90s</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 步驟 2：選擇題型（三大題型，不顯示題目總數） -->
+      <div class="glass-gold-card rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-gold/20 border border-gold text-gold text-xs font-bold flex items-center justify-center">2</span>
+            <h2 class="font-bold text-gold-light text-sm sm:text-base" data-i18n="step2Title">選擇接龍題型</h2>
+          </div>
+          <button onclick="openGuideModal()" class="text-[11px] text-gold/80 hover:text-gold underline underline-offset-2" data-i18n="viewRuleHint">
+            查看題型說明
+          </button>
+        </div>
+
+        <div class="space-y-2.5">
+          <button onclick="selectCategory('gossip')" id="cat-gossip"
+                  class="w-full p-3.5 rounded-xl border-2 border-gold bg-gold/20 text-left transition flex items-center justify-between shadow-gold-glow">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🤫</span>
+              <div>
+                <div class="font-bold text-sm sm:text-base text-gold-light" data-i18n="catGossipTitle">損友爆料型</div>
+                <div class="text-[11px] text-slate-300/85" data-i18n="catGossipDesc">感情八卦 • 生活黑歷史 • 即場指認</div>
+              </div>
+            </div>
+            <span class="text-gold text-sm font-bold">●</span>
+          </button>
+
+          <button onclick="selectCategory('scenario')" id="cat-scenario"
+                  class="w-full p-3.5 rounded-xl border border-gold/30 bg-deepsea/70 text-left hover:border-gold/70 transition flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🧠</span>
+              <div>
+                <div class="font-bold text-sm sm:text-base text-white" data-i18n="catScenarioTitle">情境處境型</div>
+                <div class="text-[11px] text-slate-400" data-i18n="catScenarioDesc">求生困境 • 社交日常 • 創意駁嘴</div>
+              </div>
+            </div>
+            <span class="text-slate-600 text-sm font-bold">○</span>
+          </button>
+
+          <button onclick="selectCategory('trend')" id="cat-trend"
+                  class="w-full p-3.5 rounded-xl border border-gold/30 bg-deepsea/70 text-left hover:border-gold/70 transition flex items-center justify-between">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🔥</span>
+              <div>
+                <div class="font-bold text-sm sm:text-base text-white" data-i18n="catTrendTitle">貼地潮流與字數限制型</div>
+                <div class="text-[11px] text-slate-400" data-i18n="catTrendDesc">潮流娛樂 • 日常消費 • 精準字數限制</div>
+              </div>
+            </div>
+            <span class="text-slate-600 text-sm font-bold">○</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 開始接龍按鈕 -->
+      <button onclick="enterArena()" class="btn-champagne w-full py-4 rounded-2xl text-base sm:text-lg tracking-wider shadow-gold-strong flex items-center justify-center gap-2">
+        <span data-i18n="startBtn">進入接龍戰場</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+        </svg>
+      </button>
+    </section>
+
+    <!-- ==================== 畫面二：接龍實戰主畫面 ==================== -->
+    <section id="gameScreen" class="hidden flex-1 flex flex-col justify-between space-y-4 fade-slide-up">
+
+      <!-- 頂部狀態標籤列 + 返回設定 -->
+      <div class="flex items-center justify-between gap-2 glass-gold-card rounded-xl px-3.5 py-2.5">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span id="activeModeTag" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-gold/20 text-gold-light border border-gold/40">倒數模式 45s</span>
+          <span id="activeCatTag" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">損友爆料型</span>
+        </div>
+        <button onclick="backToSetup()" class="text-xs text-gold-light/85 hover:text-gold underline underline-offset-4 shrink-0" data-i18n="changeSettingBtn">
+          更換設定
+        </button>
+      </div>
+
+      <!-- 核心題目卡片 -->
+      <div id="promptDisplayCard" class="glass-gold-card rounded-3xl p-5 sm:p-6 text-center space-y-4 border-gold/55 shadow-gold-glow relative overflow-hidden">
+        <div class="flex items-center justify-between border-b border-gold/20 pb-2.5">
+          <span id="subTopicBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider bg-gold/15 text-gold-light border border-gold/35">
+            感情八卦
+          </span>
+          <span class="text-xs font-mono text-gold/80">
+            <span data-i18n="passCountLabel">已傳遞：</span><strong id="passCounter" class="text-white text-sm">0</strong>
+          </span>
+        </div>
+
+        <!-- 題目大字顯示區 -->
+        <div class="min-h-[120px] flex items-center justify-center px-2 py-3">
+          <p id="questionPromptText" class="text-xl sm:text-2xl font-extrabold leading-snug text-white tracking-wide">
+            點擊下方按鈕抽取題目並開始計時！
+          </p>
+        </div>
+
+        <!-- 倒數計時器視覺區塊 -->
+        <div id="timerBox" class="rounded-2xl bg-abyss/85 border border-gold/30 p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span id="timerStatusLabel" class="text-xs font-semibold text-gold-light tracking-wide" data-i18n="timerReadyLabel">
+              準備就緒
+            </span>
+            <span id="timerValueText" class="font-mono text-3xl sm:text-4xl font-extrabold text-gold">
+              45.0s
+            </span>
+          </div>
+
+          <!-- 動態進度條 -->
+          <div class="w-full h-3 bg-deepsea rounded-full overflow-hidden">
+            <div id="timerProgressBar" class="h-full bg-gradient-to-r from-gold-light via-gold to-amber-500 transition-all duration-100" style="width: 100%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 爆炸落敗提示框（倒數歸零時彈出） -->
+      <div id="explosionBanner" class="hidden rounded-2xl p-5 bg-gradient-to-r from-rose-950 via-red-900 to-rose-950 border-2 border-rose-400 text-center space-y-1.5 bomb-pulse">
+        <div class="text-3xl">💥💣💥</div>
+        <h3 class="text-xl sm:text-2xl font-extrabold text-white tracking-wider" data-i18n="boomTitle">時間到！炸彈引爆！</h3>
+        <p class="text-xs sm:text-sm text-rose-200" data-i18n="boomDesc">
+          現在手持手機的玩家落敗受罰！請接受全場懲罰！
+        </p>
+      </div>
+
+      <!-- 底部實戰控制按鈕區 -->
+      <div class="space-y-2.5 pt-1">
+        <!-- 狀態 A：尚未開始本局 / 本局已爆炸 -> 抽取新題目並開始計時 -->
+        <button id="btnStartRound" onclick="startNewRound()"
+                class="btn-champagne w-full py-4 rounded-2xl text-base sm:text-lg tracking-wider shadow-gold-strong flex items-center justify-center gap-2">
+          <span>🔥</span>
+          <span id="btnStartRoundText" data-i18n="drawAndStartBtn">抽取題目並開始計時</span>
+        </button>
+
+        <!-- 狀態 B：計時進行中 -> 巨型「答中！下一個」按鈕（方便傳機時一秒點擊） -->
+        <button id="btnNextPlayer" onclick="handleNextPlayer()"
+                class="hidden w-full py-5 px-4 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 text-abyss font-extrabold text-lg sm:text-xl tracking-wider shadow-[0_0_28px_rgba(16,185,129,0.45)] active:scale-95 transition flex items-center justify-center gap-2">
+          <span>✅</span>
+          <span id="btnNextPlayerText" data-i18n="nextPlayerBtn">答中！下一個（傳給下位）</span>
+        </button>
+
+        <!-- 輔助操作：換一題（不計分重抽） -->
+        <div class="flex justify-center">
+          <button onclick="skipQuestion()" class="text-xs text-slate-400 hover:text-gold underline underline-offset-4 py-1" data-i18n="skipQuestionBtn">
+            跳過此題，換另一題
+          </button>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ==================== 說明頁面 Modal ==================== -->
+  <div id="guideModal" class="hidden fixed inset-0 z-50 bg-abyss/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-gold-card rounded-3xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 space-y-5 border-gold/60 shadow-gold-strong fade-slide-up">
+      <!-- 頂部標題與關閉 -->
+      <div class="flex items-center justify-between border-b border-gold/25 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">📜</span>
+          <h2 class="font-serifDisplay text-lg sm:text-xl font-bold text-gold-light" data-i18n="guideModalTitle">
+            文字接龍・玩法與題型說明
+          </h2>
+        </div>
+        <button onclick="closeGuideModal()"
+                class="w-8 h-8 rounded-full border border-gold/40 bg-deepsea text-gold-light hover:bg-gold/20 flex items-center justify-center font-bold">
+          ✕
+        </button>
+      </div>
+
+      <!-- 一、基本玩法（3–15 人） -->
+      <div class="space-y-2">
+        <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideRuleHeading">一、基本玩法（適合 3–15 人）</h3>
+        <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="guideRuleBody">
+          1. 3–15 位玩家圍成一圈，點擊開始後螢幕會顯示一個主題題目（例如「有兩個字嘅食物」）。<br>
+          2. 持有手機的玩家必須大聲講出一個符合題目要求、且不與前面重複的答案，然後按「下一個」並立即將手機傳給下一位玩家。<br>
+          3. 倒數計時結束、炸彈引爆的一刻，手機在誰手上誰就落敗受罰！
+        </p>
+      </div>
+
+      <!-- 二、兩種計時模式 -->
+      <div class="space-y-2">
+        <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideModeHeading">二、兩種計時模式</h3>
+        <div class="space-y-2 text-xs sm:text-sm">
+          <div class="p-3 rounded-xl bg-deepsea/80 border border-gold/25">
+            <span class="font-bold text-gold-light">💣 <span data-i18n="guideM1Title">倒數模式（30秒 / 45秒 / 60秒 / 75秒 / 90秒）</span></span>
+            <p class="text-slate-300 mt-1 leading-relaxed" data-i18n="guideM1Desc">
+              自選整局總倒數時間，大家在總時限內快速輪流接龍傳機，時間一到全場引爆。
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-deepsea/80 border border-gold/25">
+            <span class="font-bold text-emerald-300">⚡ <span data-i18n="guideM2Title">開放式（每人 5 秒極速接龍）</span></span>
+            <p class="text-slate-300 mt-1 leading-relaxed" data-i18n="guideM2Desc">
+              不設整局總上限，但每位玩家只有 5 秒思考時間！成功答到必須立即按「下一個」，計時器會瞬間重置為 5 秒交給下一位玩家，超時即爆。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 三、三大題型介紹 -->
+      <div class="space-y-2">
+        <h3 class="font-bold text-gold text-sm tracking-wider" data-i18n="guideCatHeading">三、三大爆笑題型</h3>
+        <div class="space-y-2 text-xs sm:text-sm">
+          <div class="p-3 rounded-xl bg-deepsea/80 border border-gold/25">
+            <span class="font-bold text-rose-300">🤫 <span data-i18n="guideC1Title">1. 損友爆料型</span></span>
+            <p class="text-slate-300 mt-1 leading-relaxed" data-i18n="guideC1Desc">
+              專攻朋友間互相「出賣」與八卦，講得愈真愈爆笑，最易引起全場起哄！涵蓋「感情八卦」（前度缺點、擇偶 Red Flag、暗戀舉動）、「生活黑歷史」（飲醉瘀事、手機相簿秘密、呃屋企人藉口）及「即場指認」（重色輕友、最易閃婚，講完人名即刻傳機冇得解釋）。
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-deepsea/80 border border-gold/25">
+            <span class="font-bold text-sky-300">🧠 <span data-i18n="guideC2Title">2. 情境處境型</span></span>
+            <p class="text-slate-300 mt-1 leading-relaxed" data-i18n="guideC2Desc">
+              沒有標準答案，考驗創意與「駁嘴」反應，全場大家一起做裁判決定過唔過關！涵蓋「求生困境」（去廁所冇紙巾點算、同曖昧對象食飯攝牙罅、考試唔識寫）及「社交日常」（推掉約會藉口、街頭撞到唔想打招呼嘅人、月底慳錢法）。
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-deepsea/80 border border-gold/25">
+            <span class="font-bold text-amber-300">🔥 <span data-i18n="guideC3Title">3. 貼地潮流與字數限制型</span></span>
+            <p class="text-slate-300 mt-1 leading-relaxed" data-i18n="guideC3Desc">
+              將日常最熟悉的流行文化加上精準字數限制，一緊張反而容易「腦空白」講唔出，反差感極大！涵蓋「潮流娛樂」（四個字廣東歌名、兩個字香港藝人／YouTuber、Netflix 劇集）及「日常消費」（三個字連鎖茶飲店、日本旅行必買、IG Story 常見打卡）。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="closeGuideModal()" class="btn-champagne w-full py-3 rounded-xl text-sm tracking-wider" data-i18n="guideCloseBtn">
+        明白，即刻開戰
+      </button>
+    </div>
+  </div>
+
+  <!-- 頁尾品牌版權 -->
+  <footer class="relative z-10 text-center py-3 px-4 border-t border-gold/15 text-[11px] text-slate-400/80">
+    <p>© 2026 AQUA BARK 海櫞 • <a href="https://www.aqua-bark.com" target="_blank" class="text-gold-light hover:underline">www.aqua-bark.com</a></p>
+  </footer>
+
+  <!-- ==================== 核心邏輯與三大題型各 200 題引擎 ==================== -->
+  <script>
+    // 1. 路徑顯示處理
+    (function initRouteDisplay() {
+      const path = window.location.pathname;
+      const badge = document.getElementById('routeBadge');
+      badge.textContent = (path && path.includes('aquaparty07')) ? path : '/aquaparty07';
+    })();
+
+    // 2. 全域狀態管理
+    const state = {
+      lang: 'tc', // 'tc' | 'sc' | 'en'
+      soundEnabled: true,
+      timerMode: 'countdown', // 'countdown' | 'open5s'
+      duration: 45, // 30 | 45 | 60 | 75 | 90
+      category: 'gossip', // 'gossip' | 'scenario' | 'trend'
+      isRunning: false,
+      timeLeft: 45.0,
+      maxTime: 45.0,
+      timerInterval: null,
+      passCount: 0,
+      currentQuestionIndex: 0,
+      usedQuestions: {
+        gossip: new Set(),
+        scenario: new Set(),
+        trend: new Set()
+      }
+    };
+
+    // 3. 多語言 UI 字典 (繁體 / 簡體 / English)
+    const i18n = {
+      tc: {
+        backHome: '官網',
+        guideBtn: '說明',
+        gameTitle: '文字接龍・極限傳炸彈',
+        gameSubtitle: '3–15 人圍圈輪流搶答傳機，計時歸零一刻部機喺邊個手就輸！',
+        step1Title: '選擇計時模式',
+        modeCountdownTitle: '倒數模式',
+        modeCountdownSub: '總時限內輪流傳機',
+        modeOpenTitle: '開放式（每人 5 秒）',
+        modeOpenSub: '答中按「下一個」重計 5s',
+        selectDurationLabel: '選擇倒數總時間：',
+        step2Title: '選擇接龍題型',
+        viewRuleHint: '查看題型說明',
+        catGossipTitle: '損友爆料型',
+        catGossipDesc: '感情八卦 • 生活黑歷史 • 即場指認',
+        catScenarioTitle: '情境處境型',
+        catScenarioDesc: '求生困境 • 社交日常 • 創意駁嘴',
+        catTrendTitle: '貼地潮流與字數限制型',
+        catTrendDesc: '潮流娛樂 • 日常消費 • 精準字數限制',
+        startBtn: '進入接龍戰場',
+        changeSettingBtn: '更換設定',
+        passCountLabel: '已傳遞：',
+        initialPrompt: '點擊下方按鈕抽取題目並開始計時！',
+        timerReadyLabel: '準備就緒',
+        timerRunningCountdown: '💣 總倒數進行中！快答快傳！',
+        timerRunningOpen5s: '⚡ 本輪玩家限時 5 秒！答中即按「下一個」',
+        timerBoomLabel: '💥 時間到！',
+        boomTitle: '時間到！炸彈引爆！',
+        boomDesc: '現在手持手機的玩家落敗受罰！請接受全場懲罰！',
+        drawAndStartBtn: '抽取題目並開始計時',
+        playAgainBtn: '再來一局（抽新題目）',
+        nextPlayerBtn: '答中！下一個（傳給下位）',
+        skipQuestionBtn: '跳過此題，換另一題',
+        modeBadgeCountdown: (sec) => `倒數模式 ${sec}s`,
+        modeBadgeOpen5s: '開放式 • 每人 5s',
+        guideModalTitle: '文字接龍・玩法與題型說明',
+        guideRuleHeading: '一、基本玩法（適合 3–15 人）',
+        guideRuleBody: '1. 3–15 位玩家圍成一圈，點擊開始後螢幕會顯示一個主題題目（例如「有兩個字嘅食物」）。\n2. 持有手機的玩家必須大聲講出一個符合題目要求、且不與前面重複的答案，然後按「下一個」並立即將手機傳給下一位玩家。\n3. 倒數計時結束、炸彈引爆的一刻，手機在誰手上誰就落敗受罰！',
+        guideModeHeading: '二、兩種計時模式',
+        guideM1Title: '倒數模式（30秒 / 45秒 / 60秒 / 75秒 / 90秒）',
+        guideM1Desc: '自選整局總倒數時間，大家在總時限內快速輪流接龍傳機，時間一到全場引爆。',
+        guideM2Title: '開放式（每人 5 秒極速接龍）',
+        guideM2Desc: '不設整局總上限，但每位玩家只有 5 秒思考時間！成功答到必須立即按「下一個」，計時器會瞬間重置為 5 秒交給下一位玩家，超時即爆。',
+        guideCatHeading: '三、三大爆笑題型',
+        guideC1Title: '1. 損友爆料型',
+        guideC1Desc: '專攻朋友間互相「出賣」與八卦，講得愈真愈爆笑！涵蓋「感情八卦」（前度缺點、擇偶 Red Flag、暗戀舉動）、「生活黑歷史」（飲醉瘀事、手機相簿秘密、呃屋企人藉口）及「即場指認」（重色輕友、最易閃婚，講完人名即刻傳機冇得解釋）。',
+        guideC2Title: '2. 情境處境型',
+        guideC2Desc: '沒有標準答案，考驗創意與「駁嘴」反應，全場一起做裁判決定過唔過關！涵蓋「求生困境」（去廁所冇紙巾點算、同曖昧對象食飯攝牙罅、考試唔識寫）及「社交日常」（推掉約會藉口、街頭撞到唔想打招呼嘅人、月底慳錢法）。',
+        guideC3Title: '3. 貼地潮流與字數限制型',
+        guideC3Desc: '將日常最熟悉的流行文化加上精準字數限制，一緊張反而容易「腦空白」講唔出！涵蓋「潮流娛樂」（四個字廣東歌名、兩個字香港藝人／YouTuber、Netflix 劇集）及「日常消費」（三個字連鎖茶飲店、日本旅行必買、IG Story 常見打卡）。',
+        guideCloseBtn: '明白，即刻開戰'
+      },
+      sc: {
+        backHome: '官网',
+        guideBtn: '说明',
+        gameTitle: '文字接龙・极限传炸弹',
+        gameSubtitle: '3–15 人围圈轮流抢答传机，计时归零一刻手机在谁手里谁就输！',
+        step1Title: '选择计时模式',
+        modeCountdownTitle: '倒数模式',
+        modeCountdownSub: '总时限内轮流传机',
+        modeOpenTitle: '开放式（每人 5 秒）',
+        modeOpenSub: '答中按「下一个」重计 5s',
+        selectDurationLabel: '选择倒数总时间：',
+        step2Title: '选择接龙题型',
+        viewRuleHint: '查看题型说明',
+        catGossipTitle: '损友爆料型',
+        catGossipDesc: '感情八卦 • 生活黑历史 • 现场指认',
+        catScenarioTitle: '情境处境型',
+        catScenarioDesc: '求生困境 • 社交日常 • 创意斗嘴',
+        catTrendTitle: '贴地潮流与字数限制型',
+        catTrendDesc: '潮流娱乐 • 日常消费 • 精准字数限制',
+        startBtn: '进入接龙战场',
+        changeSettingBtn: '更换设定',
+        passCountLabel: '已传递：',
+        initialPrompt: '点击下方按钮抽取题目并开始计时！',
+        timerReadyLabel: '准备就绪',
+        timerRunningCountdown: '💣 总倒数进行中！快答快传！',
+        timerRunningOpen5s: '⚡ 本轮玩家限时 5 秒！答中即按「下一个」',
+        timerBoomLabel: '💥 时间到！',
+        boomTitle: '时间到！炸弹引爆！',
+        boomDesc: '现在手持手机的玩家落败受罚！请接受全场惩罚！',
+        drawAndStartBtn: '抽取题目并开始计时',
+        playAgainBtn: '再来一局（抽新题目）',
+        nextPlayerBtn: '答中！下一个（传给下位）',
+        skipQuestionBtn: '跳过此题，换另一题',
+        modeBadgeCountdown: (sec) => `倒数模式 ${sec}s`,
+        modeBadgeOpen5s: '开放式 • 每人 5s',
+        guideModalTitle: '文字接龙・玩法与题型说明',
+        guideRuleHeading: '一、基本玩法（适合 3–15 人）',
+        guideRuleBody: '1. 3–15 位玩家围成一圈，点击开始后屏幕会显示一个主题题目（例如“有两个字的食物”）。\n2. 持有手机的玩家必须大声说出一个符合题目要求、且不与前面重复的答案，然后按“下一个”并立即将手机传给下一位玩家。\n3. 倒数计时结束、炸弹引爆的一刻，手机在谁手上谁就落败受罚！',
+        guideModeHeading: '二、两种计时模式',
+        guideM1Title: '倒数模式（30秒 / 45秒 / 60秒 / 75秒 / 90秒）',
+        guideM1Desc: '自选整局总倒数时间，大家在总时限内快速轮流接龙传机，时间一到全场引爆。',
+        guideM2Title: '开放式（每人 5 秒极速接龙）',
+        guideM2Desc: '不设整局总上限，但每位玩家只有 5 秒思考时间！成功答到必须立即按“下一个”，计时器会瞬间重置为 5 秒交给下一位玩家，超时即爆。',
+        guideCatHeading: '三、三大爆笑题型',
+        guideC1Title: '1. 损友爆料型',
+        guideC1Desc: '专攻朋友间互相“出卖”与八卦，讲得越真越爆笑！涵盖“感情八卦”（前任缺点、择偶 Red Flag、暗恋举动）、“生活黑历史”（喝醉糗事、手机相册秘密、骗家人借口）及“现场指认”（重色轻友、最易闪婚，说完人名立刻传机没得解释）。',
+        guideC2Title: '2. 情境处境型',
+        guideC2Desc: '没有标准答案，考验创意与“斗嘴”反应，全场一起做裁判决定过不过关！涵盖“求生困境”（去厕所没纸巾怎么办、跟暧昧对象吃饭塞牙、考试不会写）及“社交日常”（推掉约会借口、街头碰到不想打招呼的人、月底省钱法）。',
+        guideC3Title: '3. 贴地潮流与字数限制型',
+        guideC3Desc: '将日常最熟悉的流行文化加上精准字数限制，一紧张反而容易“大脑空白”说不出！涵盖“潮流娱乐”（四个字经典歌名、两个字艺人／博主、Netflix 剧集）及“日常消费”（三个字连锁茶饮店、日本旅行必买、朋友圈常见打卡）。',
+        guideCloseBtn: '明白，即刻开战'
+      },
+      en: {
+        backHome: 'Official Site',
+        guideBtn: 'Guide',
+        gameTitle: 'Word Chain • Pass the Bomb',
+        gameSubtitle: '3–15 players shout answers and pass the phone—whoever holds it at 0.0s loses!',
+        step1Title: 'Select Timer Mode',
+        modeCountdownTitle: 'Countdown Mode',
+        modeCountdownSub: 'Pass fast before total timer ends',
+        modeOpenTitle: 'Open 5s Mode',
+        modeOpenSub: '5s per player; tap Next to reset 5s',
+        selectDurationLabel: 'Select Total Countdown Time:',
+        step2Title: 'Select Question Category',
+        viewRuleHint: 'View Category Guide',
+        catGossipTitle: 'Savage Friends & Gossip',
+        catGossipDesc: 'Dating Red Flags • Embarrassing Moments • Point-Out',
+        catScenarioTitle: 'Wild Scenarios & Excuses',
+        catScenarioDesc: 'Survival Dilemmas • Social Excuses • Quick Wit',
+        catTrendTitle: 'Pop Culture & Word Limits',
+        catTrendDesc: 'Entertainment • Brands & Travel • Exact Word Counts',
+        startBtn: 'Enter Word Chain Arena',
+        changeSettingBtn: 'Change Settings',
+        passCountLabel: 'Passes:',
+        initialPrompt: 'Tap below to draw a prompt and ignite the timer!',
+        timerReadyLabel: 'READY',
+        timerRunningCountdown: '💣 BOMB TICKING! Answer & Pass Fast!',
+        timerRunningOpen5s: '⚡ 5s PER PLAYER! Tap Next immediately after answering',
+        timerBoomLabel: '💥 TIME UP!',
+        boomTitle: 'TIME UP! BOOM!',
+        boomDesc: 'Whoever is holding the phone right now loses and takes the penalty!',
+        drawAndStartBtn: 'Draw Prompt & Start Timer',
+        playAgainBtn: 'Next Round (New Prompt)',
+        nextPlayerBtn: 'Answered! Next Player',
+        skipQuestionBtn: 'Skip & Draw Another Prompt',
+        modeBadgeCountdown: (sec) => `Countdown ${sec}s`,
+        modeBadgeOpen5s: 'Open Mode • 5s / Turn',
+        guideModalTitle: 'Word Chain • Rules & Categories',
+        guideRuleHeading: '1. How to Play (3–15 Players)',
+        guideRuleBody: '1. 3–15 players sit in a circle. Once started, a prompt appears (e.g., "Two-syllable foods").\n2. The player holding the phone must shout a valid, non-repeated answer, tap "Next Player", and immediately pass the phone.\n3. Whoever holds the phone when the timer hits zero loses!',
+        guideModeHeading: '2. Two Timer Modes',
+        guideM1Title: 'Countdown Mode (30s / 45s / 60s / 75s / 90s)',
+        guideM1Desc: 'Pick a fixed round duration. Everyone passes the phone rapidly until the final buzzer goes off.',
+        guideM2Title: 'Open Mode (5 Seconds Per Player)',
+        guideM2Desc: 'No overall time cap, but each player gets strictly 5 seconds! Tapping "Next Player" resets the timer back to 5.0s for the next person.',
+        guideCatHeading: '3. Three Question Categories',
+        guideC1Title: '1. Savage Friends & Gossip',
+        guideC1Desc: 'Exposing secrets and pointing fingers: Dating Red Flags, exes’ flaws, drunk fails, camera-roll secrets, and instant point-outs (name someone in the room and pass immediately with zero explanation!).',
+        guideC2Title: '2. Wild Scenarios & Excuses',
+        guideC2Desc: 'No single right answer—the group judges if your creative excuse passes: bathroom with no toilet paper, spinach in teeth on a date, dodging awkward hellos, or end-of-month broke hacks.',
+        guideC3Title: '3. Pop Culture & Word Limits',
+        guideC3Desc: 'Everyday pop culture combined with strict word/character counts that make your brain freeze under pressure: songs, celebrities, Netflix shows, chain cafés, travel must-buys, and social media clichés.',
+        guideCloseBtn: 'Got It, Let’s Play'
+      }
+    };
+
+    // 4. Web Audio API 合成音效（倒數滴答、傳機確認音、引爆警報）
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, type = 'sine', duration = 0.06, vol = 0.14) {
+      if (!state.soundEnabled) return;
+      try {
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function playPassSound() {
+      playTone(620, 'triangle', 0.06, 0.18);
+      setTimeout(() => playTone(880, 'triangle', 0.09, 0.2), 45);
+    }
+
+    function playExplosionSound() {
+      playTone(130, 'sawtooth', 0.45, 0.28);
+      setTimeout(() => playTone(95, 'square', 0.55, 0.28), 120);
+      setTimeout(() => playTone(70, 'sawtooth', 0.6, 0.25), 260);
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('iconSoundOn').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('iconSoundOff').classList.toggle('hidden', state.soundEnabled);
+      if (state.soundEnabled) playTone(660, 'sine', 0.08, 0.14);
+    }
+
+    // 5. 語言切換
+    function setLanguage(lang) {
+      state.lang = lang;
+      ['tc', 'sc', 'en'].forEach(code => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (code === lang) {
+          btn.classList.add('bg-gold', 'text-abyss', 'font-bold');
+          btn.classList.remove('text-slate-300');
+        } else {
+          btn.classList.remove('bg-gold', 'text-abyss', 'font-bold');
+          btn.classList.add('text-slate-300');
+        }
+      });
+
+      const dict = i18n[lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) {
+          if (key === 'guideRuleBody') {
+            el.innerHTML = dict[key].replace(/\n/g, '<br>');
+          } else {
+            el.textContent = dict[key];
+          }
+        }
+      });
+
+      if (!document.getElementById('gameScreen').classList.contains('hidden')) {
+        updateActiveBadges();
+        if (state.isRunning || state.passCount > 0 || document.getElementById('explosionBanner').classList.contains('hidden') === false) {
+          renderCurrentQuestion();
+        }
+      }
+    }
+
+    // 6. 說明視窗控制
+    function openGuideModal() {
+      playTone(640, 'sine', 0.07);
+      document.getElementById('guideModal').classList.remove('hidden');
+    }
+    function closeGuideModal() {
+      playTone(480, 'sine', 0.06);
+      document.getElementById('guideModal').classList.add('hidden');
+    }
+
+    // 7. 設定選項選擇
+    function selectTimerMode(mode) {
+      state.timerMode = mode;
+      playTone(560, 'sine', 0.06);
+      const btnC = document.getElementById('tmode-countdown');
+      const btnO = document.getElementById('tmode-open5s');
+      const durBox = document.getElementById('durationPickerBox');
+
+      if (mode === 'countdown') {
+        btnC.className = 'p-3.5 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-sm transition flex flex-col items-center gap-1 shadow-gold-glow';
+        btnO.className = 'p-3.5 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-sm hover:border-gold/70 transition flex flex-col items-center gap-1';
+        durBox.classList.remove('hidden');
+      } else {
+        btnO.className = 'p-3.5 rounded-xl border-2 border-gold bg-gold/20 text-gold-light font-bold text-sm transition flex flex-col items-center gap-1 shadow-gold-glow';
+        btnC.className = 'p-3.5 rounded-xl border border-gold/30 bg-deepsea/70 text-slate-300 font-bold text-sm hover:border-gold/70 transition flex flex-col items-center gap-1';
+        durBox.classList.add('hidden');
+      }
+    }
+
+    function selectDuration(sec) {
+      state.duration = sec;
+      playTone(600, 'sine', 0.05);
+      [30, 45, 60, 75, 90].forEach(val => {
+        const el = document.getElementById(`dur-${val}`);
+        if (val === sec) {
+          el.className = 'dur-btn py-2 rounded-lg border-2 border-gold bg-gold/20 text-xs font-mono font-bold text-gold-light shadow-gold-glow';
+        } else {
+          el.className = 'dur-btn py-2 rounded-lg border border-gold/30 bg-deepsea/70 text-xs font-mono font-bold text-slate-300';
+        }
+      });
+    }
+
+    function selectCategory(cat) {
+      state.category = cat;
+      playTone(580, 'sine', 0.06);
+      ['gossip', 'scenario', 'trend'].forEach(key => {
+        const el = document.getElementById(`cat-${key}`);
+        const dot = el.querySelector('span:last-child');
+        const title = el.querySelector('div > div:first-child');
+        if (key === cat) {
+          el.className = 'w-full p-3.5 rounded-xl border-2 border-gold bg-gold/20 text-left transition flex items-center justify-between shadow-gold-glow';
+          dot.textContent = '●';
+          dot.className = 'text-gold text-sm font-bold';
+          title.className = 'font-bold text-sm sm:text-base text-gold-light';
+        } else {
+          el.className = 'w-full p-3.5 rounded-xl border border-gold/30 bg-deepsea/70 text-left hover:border-gold/70 transition flex items-center justify-between';
+          dot.textContent = '○';
+          dot.className = 'text-slate-600 text-sm font-bold';
+          title.className = 'font-bold text-sm sm:text-base text-white';
+        }
+      });
+    }
+
+    // 8. 進入與離開戰場
+    function enterArena() {
+      playTone(720, 'triangle', 0.1);
+      document.getElementById('setupScreen').classList.add('hidden');
+      document.getElementById('gameScreen').classList.remove('hidden');
+      updateActiveBadges();
+      resetArenaToIdle();
+    }
+
+    function backToSetup() {
+      stopCountdown();
+      document.getElementById('gameScreen').classList.add('hidden');
+      document.getElementById('setupScreen').classList.remove('hidden');
+    }
+
+    function updateActiveBadges() {
+      const dict = i18n[state.lang];
+      const modeBadge = document.getElementById('activeModeTag');
+      modeBadge.textContent = state.timerMode === 'countdown'
+        ? dict.modeBadgeCountdown(state.duration)
+        : dict.modeBadgeOpen5s;
+
+      const catNames = {
+        gossip: dict.catGossipTitle,
+        scenario: dict.catScenarioTitle,
+        trend: dict.catTrendTitle
+      };
+      document.getElementById('activeCatTag').textContent = catNames[state.category];
+    }
+
+    function resetArenaToIdle() {
+      stopCountdown();
+      state.isRunning = false;
+      state.passCount = 0;
+      const initialSec = state.timerMode === 'countdown' ? state.duration : 5.0;
+      state.timeLeft = initialSec;
+      state.maxTime = initialSec;
+
+      document.getElementById('passCounter').textContent = '0';
+      document.getElementById('questionPromptText').textContent = i18n[state.lang].initialPrompt;
+      document.getElementById('timerStatusLabel').textContent = i18n[state.lang].timerReadyLabel;
+      document.getElementById('explosionBanner').classList.add('hidden');
+      document.getElementById('btnStartRound').classList.remove('hidden');
+      document.getElementById('btnStartRoundText').textContent = i18n[state.lang].drawAndStartBtn;
+      document.getElementById('btnNextPlayer').classList.add('hidden');
+      updateTimerVisual();
+    }
+
+    // 9. 開始新回合 & 開放式 5 秒重置傳機
+    function startNewRound() {
+      drawRandomQuestion();
+      state.passCount = 0;
+      document.getElementById('passCounter').textContent = '0';
+      document.getElementById('explosionBanner').classList.add('hidden');
+
+      document.getElementById('btnStartRound').classList.add('hidden');
+      document.getElementById('btnNextPlayer').classList.remove('hidden');
+
+      const startSeconds = state.timerMode === 'countdown' ? state.duration : 5.0;
+      startCountdown(startSeconds);
+    }
+
+    function handleNextPlayer() {
+      if (!state.isRunning) return;
+      playPassSound();
+      if (navigator.vibrate) navigator.vibrate(45);
+
+      state.passCount += 1;
+      document.getElementById('passCounter').textContent = String(state.passCount);
+
+      // 開放式模式：每次按「下一個」立即重置為 5.0 秒給下一位玩家
+      if (state.timerMode === 'open5s') {
+        startCountdown(5.0);
+      }
+    }
+
+    function skipQuestion() {
+      playTone(540, 'sine', 0.07);
+      drawRandomQuestion();
+      if (state.isRunning && state.timerMode === 'open5s') {
+        startCountdown(5.0);
+      }
+    }
+
+    // 10. 計時器核心引擎
+    function startCountdown(seconds) {
+      stopCountdown();
+      state.isRunning = true;
+      state.maxTime = seconds;
+      state.timeLeft = seconds;
+      let lastWholeSec = Math.ceil(seconds);
+
+      const dict = i18n[state.lang];
+      document.getElementById('timerStatusLabel').textContent =
+        state.timerMode === 'countdown' ? dict.timerRunningCountdown : dict.timerRunningOpen5s;
+
+      updateTimerVisual();
+
+      state.timerInterval = setInterval(() => {
+        state.timeLeft = Math.max(0, +(state.timeLeft - 0.1).toFixed(1));
+        const currentWhole = Math.ceil(state.timeLeft);
+
+        if (currentWhole < lastWholeSec && currentWhole > 0) {
+          // 最後 3 秒加快高音急促滴答聲
+          if (currentWhole <= 3) {
+            playTone(940, 'square', 0.06, 0.2);
+          } else if (state.timerMode === 'open5s') {
+            playTone(620, 'sine', 0.04, 0.12);
+          } else if (currentWhole <= 10) {
+            playTone(720, 'sine', 0.04, 0.12);
+          }
+          lastWholeSec = currentWhole;
+        }
+
+        updateTimerVisual();
+
+        if (state.timeLeft <= 0) {
+          triggerBombExplosion();
+        }
+      }, 100);
+    }
+
+    function stopCountdown() {
+      if (state.timerInterval) {
+        clearInterval(state.timerInterval);
+        state.timerInterval = null;
+      }
+    }
+
+    function updateTimerVisual() {
+      const textEl = document.getElementById('timerValueText');
+      const barEl = document.getElementById('timerProgressBar');
+      textEl.textContent = `${state.timeLeft.toFixed(1)}s`;
+
+      const pct = state.maxTime > 0 ? (state.timeLeft / state.maxTime) * 100 : 0;
+      barEl.style.width = `${pct}%`;
+
+      const isUrgent = state.timeLeft <= 3.0 || (state.timerMode === 'countdown' && state.timeLeft <= 8.0);
+      if (isUrgent && state.timeLeft > 0) {
+        textEl.className = 'font-mono text-3xl sm:text-4xl font-extrabold text-rose-400';
+        barEl.className = 'h-full bg-gradient-to-r from-rose-500 to-red-600 transition-all duration-100';
+      } else {
+        textEl.className = 'font-mono text-3xl sm:text-4xl font-extrabold text-gold';
+        barEl.className = 'h-full bg-gradient-to-r from-gold-light via-gold to-amber-500 transition-all duration-100';
+      }
+    }
+
+    function triggerBombExplosion() {
+      stopCountdown();
+      state.isRunning = false;
+      playExplosionSound();
+      if (navigator.vibrate) navigator.vibrate([250, 80, 250, 80, 350]);
+
+      document.getElementById('timerStatusLabel').textContent = i18n[state.lang].timerBoomLabel;
+      document.getElementById('explosionBanner').classList.remove('hidden');
+      document.getElementById('btnNextPlayer').classList.add('hidden');
+      document.getElementById('btnStartRound').classList.remove('hidden');
+      document.getElementById('btnStartRoundText').textContent = i18n[state.lang].playAgainBtn;
+    }
+
+    // 11. 抽取與渲染不重複題目（三大題型各 200 題，不顯示總題數）
+    function drawRandomQuestion() {
+      const used = state.usedQuestions[state.category];
+      if (used.size >= 200) used.clear();
+
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * 200);
+      } while (used.has(idx));
+      used.add(idx);
+
+      state.currentQuestionIndex = idx;
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const qObj = getWordChainQuestion(state.category, state.currentQuestionIndex, state.lang);
+      document.getElementById('subTopicBadge').textContent = qObj.tag;
+      document.getElementById('questionPromptText').textContent = qObj.text;
+    }
+
+    // 12. 三大題型 × 各 200 題完整題庫生成器（繁體 / 簡體 / English）
+    const coreQuestionBank = {
+      gossip: [
+        // 感情八卦
+        { tag: { tc: '感情八卦', sc: '感情八卦', en: 'Dating Gossip' }, tc: '前度最令你頂唔順嘅一個缺點', sc: '前任最让你受不了的一个缺点', en: 'One flaw of an ex you couldn’t stand' },
+        { tag: { tc: '感情八卦', sc: '感情八卦', en: 'Dating Gossip' }, tc: '揀男／女朋友嘅絕對 Red Flag（扣分位）', sc: '选男／女朋友的绝对 Red Flag（扣分点）', en: 'An instant dating red flag' },
+        { tag: { tc: '感情八卦', sc: '感情八卦', en: 'Dating Gossip' }, tc: '暗戀一個人嗰陣會偷偷做嘅舉動', sc: '暗恋一个人时会偷偷做的举动', en: 'Something people secretly do when crushing on someone' },
+        { tag: { tc: '感情八卦', sc: '感情八卦', en: 'Dating Gossip' }, tc: '第一次約會食飯最易扣分嘅行為', sc: '第一次约会吃饭最容易扣分的行为', en: 'A turn-off behavior on a first dinner date' },
+        { tag: { tc: '感情八卦', sc: '感情八卦', en: 'Dating Gossip' }, tc: '情侶嗌交最常見嘅無聊導火線', sc: '情侣吵架最常见的无聊导火索', en: 'A silly reason couples always argue about' },
+        { tag: { tc: '感情八卦', sc: '感情八卦', en: 'Dating Gossip' }, tc: '發現另一半偷食／出軌嘅常見蛛絲馬跡', sc: '发现另一半劈腿的常见蛛丝马迹', en: 'A classic sign someone is cheating' },
+        { tag: { tc: '感情八卦', sc: '感情八卦', en: 'Dating Gossip' }, tc: '分手之後最常見嘅報復或發洩方式', sc: '分手之后最常见的发泄方式', en: 'A common post-breakup coping habit' },
+        { tag: { tc: '感情八卦', sc: '感情八卦', en: 'Dating Gossip' }, tc: '曖昧期最令人心跳加速嘅小動作', sc: '暧昧期最令人心跳加速的小动作', en: 'A subtle move that gives butterflies during the talking stage' },
+        { tag: { tc: '感情八卦', sc: '感情八卦', en: 'Dating Gossip' }, tc: '渣男／渣女最常用嘅經典語錄', sc: '渣男／渣女最常用的经典语录', en: 'A classic line used by a player' },
+        { tag: { tc: '感情八卦', sc: '感情八卦', en: 'Dating Gossip' }, tc: '拍拖後先發現對方有嘅奇怪生活習慣', sc: '谈恋爱后才发现对方有的奇怪生活习惯', en: 'A weird habit you only notice after moving in together' },
+        // 生活黑歷史
+        { tag: { tc: '生活黑歷史', sc: '生活黑历史', en: 'Embarrassing Fails' }, tc: '飲醉酒做過最瘀／最失控嘅一件事', sc: '喝醉酒做过最糗／最失控的一件事', en: 'An embarrassing thing people do when drunk' },
+        { tag: { tc: '生活黑歷史', sc: '生活黑历史', en: 'Embarrassing Fails' }, tc: '手機相簿入面最唔見得光嘅相片類型', sc: '手机相册里面最见不得光的照片类型', en: 'A type of photo you hide in your camera roll' },
+        { tag: { tc: '生活黑歷史', sc: '生活黑历史', en: 'Embarrassing Fails' }, tc: '細個講大話呃屋企人嘅經典藉口', sc: '小时候撒谎骗家人的经典借口', en: 'A classic lie told to parents growing up' },
+        { tag: { tc: '生活黑歷史', sc: '生活黑历史', en: 'Embarrassing Fails' }, tc: '喺公眾場所發生過最想搵窿捐嘅社死瞬間', sc: '在公共场合发生过最想找地缝钻的社死瞬间', en: 'An ultra-cringe moment in public' },
+        { tag: { tc: '生活黑歷史', sc: '生活黑历史', en: 'Embarrassing Fails' }, tc: 'Send 錯訊息去錯 Group 嘅災難現場', sc: '发错消息到错群的灾难现场', en: 'A disaster caused by texting the wrong group chat' },
+        { tag: { tc: '生活黑歷史', sc: '生活黑历史', en: 'Embarrassing Fails' }, tc: '細個做過最中二病／以為自己好型嘅行為', sc: '小时候做过最中二病／以为自己很帅的行为', en: 'Something cringey you thought was cool as a teenager' },
+        { tag: { tc: '生活黑歷史', sc: '生活黑历史', en: 'Embarrassing Fails' }, tc: '網購中伏買過最廢嘅垃圾產品', sc: '网购踩雷买过最废的垃圾产品', en: 'A useless impulse purchase you regret buying online' },
+        { tag: { tc: '生活黑歷史', sc: '生活黑历史', en: 'Embarrassing Fails' }, tc: '偷懶唔想返工／返學用過嘅假病藉口', sc: '偷懒不想上班／上学用过的假病借口', en: 'A fake sick excuse used to skip work or class' },
+        // 即場指認（講完人名即刻傳機，冇時間解釋）
+        { tag: { tc: '即場指認', sc: '现场指认', en: 'Instant Point-Out' }, tc: '【即場指認】在場邊個最易「重色輕友」？（講人名即傳！）', sc: '【现场指认】在场谁最容易“重色轻友”？（说人名即传！）', en: '[Point Out] Who here ditches friends for a crush? (Name & pass!)' },
+        { tag: { tc: '即場指認', sc: '现场指认', en: 'Instant Point-Out' }, tc: '【即場指認】在場邊個最有機會閃婚？（講人名即傳！）', sc: '【现场指认】在场谁最有机会闪婚？（说人名即传！）', en: '[Point Out] Who here is most likely to get married impulsively? (Name & pass!)' },
+        { tag: { tc: '即場指認', sc: '现场指认', en: 'Instant Point-Out' }, tc: '【即場指認】在場邊個飲醉酒之後最難搞？（講人名即傳！）', sc: '【现场指认】在场谁喝醉酒之后最难搞？（说人名即传！）', en: '[Point Out] Who here is the wildest lightweight after drinks? (Name & pass!)' },
+        { tag: { tc: '即場指認', sc: '现场指认', en: 'Instant Point-Out' }, tc: '【即場指認】在場邊個最有機會突然暴富？（講人名即傳！）', sc: '【现场指认】在场谁最有机会突然暴富？（说人名即传！）', en: '[Point Out] Who here is most likely to become a millionaire? (Name & pass!)' },
+        { tag: { tc: '即場指認', sc: '现场指认', en: 'Instant Point-Out' }, tc: '【即場指認】在場邊個覆訊息最慢／最鍾意已讀不回？（講人名即傳！）', sc: '【现场指认】在场谁回消息最慢／最喜欢已读不回？（说人名即传！）', en: '[Point Out] Who here leaves messages on read the most? (Name & pass!)' },
+        { tag: { tc: '即場指認', sc: '现场指认', en: 'Instant Point-Out' }, tc: '【即場指認】在場邊個最容易被電騙／網購呃錢？（講人名即傳！）', sc: '【现场指认】在场谁最容易被网购骗钱？（说人名即传！）', en: '[Point Out] Who here would fall for an obvious online scam? (Name & pass!)' },
+        { tag: { tc: '即場指認', sc: '现场指认', en: 'Instant Point-Out' }, tc: '【即場指認】在場邊個係隱藏版「外貌協會會長」？（講人名即傳！）', sc: '【现场指认】在场谁是隐藏版“外貌协会会长”？（说人名即传！）', en: '[Point Out] Who here cares the most about looks? (Name & pass!)' },
+        { tag: { tc: '即場指認', sc: '现场指认', en: 'Instant Point-Out' }, tc: '【即場指認】在場邊個最可能同前度復合？（講人名即傳！）', sc: '【现场指认】在场谁最可能跟前任复合？（说人名即传！）', en: '[Point Out] Who here is most likely to text their ex tonight? (Name & pass!)' }
+      ],
+      scenario: [
+        // 求生困境
+        { tag: { tc: '求生困境', sc: '求生困境', en: 'Survival Dilemma' }, tc: '去公廁大便先發現冇紙巾可以點算？', sc: '去公厕大号才发现没纸巾怎么办？', en: 'What do you do when you realize the public restroom has zero toilet paper?' },
+        { tag: { tc: '求生困境', sc: '求生困境', en: 'Survival Dilemma' }, tc: '同曖昧對象食飯發現自己攝牙罅點算？', sc: '跟暧昧对象吃饭发现自己塞牙怎么办？', en: 'How do you handle having food stuck in your teeth on a first date?' },
+        { tag: { tc: '求生困境', sc: '求生困境', en: 'Survival Dilemma' }, tc: '考試仲有 5 分鐘交卷但完全唔識寫點算？', sc: '考试还有 5 分钟交卷但完全不会写怎么办？', en: 'What do you do with 5 minutes left on an exam you know nothing about?' },
+        { tag: { tc: '求生困境', sc: '求生困境', en: 'Survival Dilemma' }, tc: '喺朋友屋企去完廁所發現沖唔到水點算？', sc: '在朋友家上完厕所发现冲不了水怎么办？', en: 'What do you do when the toilet won’t flush at your crush’s house?' },
+        { tag: { tc: '求生困境', sc: '求生困境', en: 'Survival Dilemma' }, tc: '搭電梯只有兩個人時突然放咗個超響屁點算？', sc: '坐电梯只有两个人时突然放了个超响的屁怎么办？', en: 'How do you recover after farting loudly in a two-person elevator?' },
+        { tag: { tc: '求生困境', sc: '求生困境', en: 'Survival Dilemma' }, tc: '手機得返 1% 電但仲未返到屋企又冇尿袋點算？', sc: '手机只剩 1% 电但还没回到家又没充电宝怎么办？', en: 'How do you survive getting home with 1% phone battery and no charger?' },
+        { tag: { tc: '求生困境', sc: '求生困境', en: 'Survival Dilemma' }, tc: '行街行到一半隻鞋突然甩底／斷跟點算？', sc: '逛街逛到一半鞋子突然掉底／断跟怎么办？', en: 'What do you do when your shoe sole breaks off mid-commute?' },
+        { tag: { tc: '求生困境', sc: '求生困境', en: 'Survival Dilemma' }, tc: '食完飯埋單先發現銀包同手機都冇帶點算？', sc: '吃完饭买单才发现钱包和手机都没带怎么办？', en: 'What do you do after eating when you realize you left both wallet and phone at home?' },
+        // 社交日常
+        { tag: { tc: '社交日常', sc: '社交日常', en: 'Social Hacks' }, tc: '臨時推掉唔想去嘅約會／飯局嘅萬能藉口', sc: '临时推掉不想去的约会／饭局的万能借口', en: 'A believable last-minute excuse to cancel plans you don’t want to attend' },
+        { tag: { tc: '社交日常', sc: '社交日常', en: 'Social Hacks' }, tc: '喺街遠處撞到唔想打招呼嘅熟人會點做？', sc: '在街上远处碰到不想打招呼的熟人会怎么做？', en: 'A smooth move to avoid saying hi to someone you spot across the street' },
+        { tag: { tc: '社交日常', sc: '社交日常', en: 'Social Hacks' }, tc: '月底戶口得返一百蚊嘅極限慳錢生存法', sc: '月底账户只剩一百块的极限省钱生存法', en: 'An extreme broke-student survival hack at the end of the month' },
+        { tag: { tc: '社交日常', sc: '社交日常', en: 'Social Hacks' }, tc: '親戚拜年問「幾時結婚／人工幾多」嘅神回覆', sc: '亲戚过年问“什么时候结婚／工资多少”的神回复', en: 'A witty comeback when relatives ask why you’re still single' },
+        { tag: { tc: '社交日常', sc: '社交日常', en: 'Social Hacks' }, tc: '完全唔記得對方叫咩名但又要傾計嘅化解方法', sc: '完全不记得对方叫什么名字但又要聊天的化解方法', en: 'How to get through a conversation when you completely forgot their name' },
+        { tag: { tc: '社交日常', sc: '社交日常', en: 'Social Hacks' }, tc: '老細喺星期五放工前 5 分鐘派工作點樣優雅推搪？', sc: '老板在周五下班前 5 分钟派活怎么优雅推脱？', en: 'How to dodge extra work assigned 5 minutes before Friday clock-out' },
+        { tag: { tc: '社交日常', sc: '社交日常', en: 'Social Hacks' }, tc: '收到一份超級伏嘅聖誕交換禮物點樣扮開心？', sc: '收到一份超级坑的圣诞交换礼物怎么装开心？', en: 'How to fake excitement when unwrapping a terrible Secret Santa gift' },
+        { tag: { tc: '社交日常', sc: '社交日常', en: 'Social Hacks' }, tc: '喺 K 房唔想唱歌又唔想顯得唔合群可以做咩？', sc: '在 KTV 不想唱歌又不想显得不合群可以做什么？', en: 'What to do at karaoke when you don’t want to sing' }
+      ],
+      trend: [
+        // 潮流娛樂
+        { tag: { tc: '潮流娛樂', sc: '潮流娱乐', en: 'Pop Culture' }, tc: '四個字嘅廣東歌歌名', sc: '四个字的经典粤语／华语歌名', en: 'A 4-word song title' },
+        { tag: { tc: '潮流娛樂', sc: '潮流娱乐', en: 'Pop Culture' }, tc: '兩個字嘅香港 YouTuber 或藝人名', sc: '两个字的艺人或网红名字', en: 'A 2-word celebrity or YouTuber name' },
+        { tag: { tc: '潮流娛樂', sc: '潮流娱乐', en: 'Pop Culture' }, tc: 'Netflix 上面睇過嘅劇集或電影名', sc: 'Netflix 上面看过的剧集或电影名', en: 'A Netflix original show or movie' },
+        { tag: { tc: '潮流娛樂', sc: '潮流娱乐', en: 'Pop Culture' }, tc: '三個字嘅經典港產片名', sc: '三个字的经典电影名', en: 'A 3-word movie title' },
+        { tag: { tc: '潮流娛樂', sc: '潮流娱乐', en: 'Pop Culture' }, tc: '四個字嘅日本動漫名稱', sc: '四个字的日本动漫名称', en: 'A famous Japanese anime title' },
+        { tag: { tc: '潮流娛樂', sc: '潮流娱乐', en: 'Pop Culture' }, tc: '兩個字嘅韓國男團／女團名', sc: '两个字的韩国男团／女团名', en: 'A K-pop group name' },
+        { tag: { tc: '潮流娛樂', sc: '潮流娱乐', en: 'Pop Culture' }, tc: '近年香港／網絡最興嘅四字潮語或梗', sc: '近年网络最火的四字流行语或热梗', en: 'A trending internet slang phrase or meme' },
+        { tag: { tc: '潮流娛樂', sc: '潮流娱乐', en: 'Pop Culture' }, tc: '三個字嘅香港男歌手或女歌手', sc: '三个字的华语男歌手或女歌手', en: 'A famous singer’s full name' },
+        // 日常消費
+        { tag: { tc: '日常消費', sc: '日常消费', en: 'Everyday Brands' }, tc: '三個字嘅連鎖店或手搖茶飲店名', sc: '三个字的连锁店或手摇茶饮店名', en: 'A chain bubble tea or coffee shop brand' },
+        { tag: { tc: '日常消費', sc: '日常消费', en: 'Everyday Brands' }, tc: '去日本旅行（藥妝／便利店）必買嘅嘢', sc: '去日本旅行（药妆／便利店）必买的东西', en: 'A must-buy item when traveling to Japan' },
+        { tag: { tc: '日常消費', sc: '日常消费', en: 'Everyday Brands' }, tc: 'IG Story 最常見嘅朋友打卡內容', sc: '朋友圈／IG Story 最常见的朋友打卡内容', en: 'A cliché Instagram Story post everyone uploads' },
+        { tag: { tc: '日常消費', sc: '日常消费', en: 'Everyday Brands' }, tc: '兩個字嘅港式茶餐廳食物或飲品', sc: '两个字的餐厅常见食物或饮品', en: 'A 2-word food or drink item' },
+        { tag: { tc: '日常消費', sc: '日常消费', en: 'Everyday Brands' }, tc: '三個字嘅日常食物或零食', sc: '三个字的日常食物或零食', en: 'A 3-word snack or dish' },
+        { tag: { tc: '日常消費', sc: '日常消费', en: 'Everyday Brands' }, tc: '四個字嘅運動品牌或潮流服飾牌子', sc: '四个字的运动品牌或潮流服饰牌子', en: 'A fashion or sportswear brand' },
+        { tag: { tc: '日常消費', sc: '日常消费', en: 'Everyday Brands' }, tc: '便利店（7-11／OK）凌晨最常買嘅宵夜', sc: '便利店凌晨最常买的宵夜', en: 'A classic convenience store midnight snack' },
+        { tag: { tc: '日常消費', sc: '日常消费', en: 'Everyday Brands' }, tc: '兩個字嘅香港地鐵站站名', sc: '两个字的地铁站站名', en: 'A 2-word subway station or neighborhood' }
+      ]
+    };
+
+    // 組合擴充生成器：為三大題型各自生成滿 200 條貼地且高可玩性的題目
+    const categoryExpansion = {
+      gossip: {
+        tag: { tc: '損友爆料', sc: '损友爆料', en: 'Friend Expose' },
+        templates: {
+          tc: [
+            (x) => `關於「${x}」，你做過最唔敢畀父母知嘅一件事`,
+            (x) => `【即場指認】在場邊個最容易喺「${x}」上面出醜？（講人名即傳！）`,
+            (x) => `你見過朋友喺「${x}」上面做過最誇張嘅行為`,
+            (x) => `如果「${x}」被公開喺 IG Story，邊個會即刻社死？`
+          ],
+          sc: [
+            (x) => `关于“${x}”，你做过最不敢让父母知道的一件事`,
+            (x) => `【现场指认】在场谁最容易在“${x}”上面出丑？（说人名即传！）`,
+            (x) => `你见过朋友在“${x}”上面做过最夸张的行为`,
+            (x) => `如果“${x}”被公开在朋友圈，谁会立刻社死？`
+          ],
+          en: [
+            (x) => `Something embarrassing people hide about "${x}"`,
+            (x) => `[Point Out] Who here is worst at "${x}"? (Name & pass!)`,
+            (x) => `The wildest thing a friend has done regarding "${x}"`,
+            (x) => `A secret confession everyone has about "${x}"`
+          ]
+        },
+        items: {
+          tc: ['半夜偷睇前度 IG', '約會遲到搵藉口', '飲醉酒亂打電話', '網購偷用屋企人張卡', '暗戀對象派好人卡', '相親／Speed Dating 經歷', 'K房搶咪走音', '手機密碼同螢幕鎖屏', '分手後刪相定留相', '扮有錢請客結果唔夠錢', '上班偷懶摸魚', '初吻／初戀尷尬位', '被父母撞破秘密', '交友 App 配對伏事', '朋友聚會放飛機理由', '偷食零食唔認數', '減肥破戒偷食宵夜', '講錯人壞話被當場聽到', '醉後斷片醒錯地方', '幫朋友隱瞞拍拖'],
+          sc: ['半夜偷看前任社交账号', '约会迟到找借口', '喝醉酒乱打电话', '网购乱花钱', '暗恋对象发好人卡', '相亲尴尬经历', 'KTV抢麦跑调', '手机密码与锁屏秘密', '分手后删照还是留照', '装阔气请客结果不够钱', '上班偷懒摸鱼', '初恋尴尬瞬间', '被父母撞破秘密', '交友软件踩雷经历', '朋友聚会放鸽子理由', '偷吃零食不认账', '减肥破戒偷吃宵夜', '说人坏话被当场听到', '醉后断片醒错地方', '帮朋友隐瞒恋情'],
+          en: ['stalking an ex at 2 AM', 'making up late-date excuses', 'drunk dialing', 'impulse online shopping', 'getting friend-zoned', 'blind date disasters', 'terrible karaoke singing', 'phone passcode secrets', 'keeping ex photos', 'pretending to be rich', 'slacking off at work', 'first-kiss awkwardness', 'getting caught by parents', 'dating app fails', 'flaking on plans', 'hiding snacks', 'midnight diet cheats', 'getting caught gossiping', 'waking up after a blackout', 'covering for a friend’s secret']
+        }
+      },
+      scenario: {
+        tag: { tc: '腦洞應變', sc: '脑洞应变', en: 'Quick Wit' },
+        templates: {
+          tc: [
+            (x) => `遇到「${x}」嘅突發狀況，你第一時間會點拆招？`,
+            (x) => `講出一個應對「${x}」最創意（或者最無賴）嘅方法！`,
+            (x) => `如果喺「${x}」嗰陣隔離企住你暗戀對象，你會點扮鎮定？`
+          ],
+          sc: [
+            (x) => `遇到“${x}”的突发状况，你第一时间会怎么拆招？`,
+            (x) => `说出一个应对“${x}”最有创意（或者最无赖）的方法！`,
+            (x) => `如果在“${x}”的时候旁边站着你暗恋对象，你会怎么装镇定？`
+          ],
+          en: [
+            (x) => `How do you handle the sudden crisis of "${x}"?`,
+            (x) => `Give a creative or shameless solution for "${x}"!`,
+            (x) => `How do you play it cool if your crush sees you during "${x}"?`
+          ]
+        },
+        items: {
+          tc: ['搭地鐵坐過站仲要最後一班車', '喺公司茶水間倒瀉成杯咖啡', '同老細搭同一部電梯冇話題', '開視像會議唔記得熄咪講壞話', '行街踩中香口膠／狗屎', '食放題食到就嚟嘔但仲有好多嘢剩', '剪頭髮剪到超樣衰', '喺靜音圖書館手機突然大聲播片', '認錯陌生人拍咗對方膊頭', '著白色衫食咖喱牛腩濺到成身', '打機打到緊要關頭突然斷 Wi-Fi', '忘記咗今日係另一半生日', '喺街邊遇到 Hard Sell 美容／健身推銷', '行山迷路天又開始黑', '返工睡過頭遲咗兩個鐘', '買外賣返到屋企發現漏咗餐具', '喺安靜會議室個肚突然咕咕叫', '借咗朋友錢但對方一直唔記得還'],
+          sc: ['坐地铁坐过站还是末班车', '在公司茶水间打翻整杯咖啡', '和老板坐同一部电梯没话题', '开视频会议忘关麦吐槽', '逛街踩到口香糖', '吃自助餐吃撑了还剩很多', '理发理得超级丑', '在安静图书馆手机突然外放', '认错陌生人拍了对方肩膀', '穿白衣服吃咖喱溅一身', '打游戏关键时刻突然断网', '忘记今天是另一半生日', '在街上遇到强行推销办卡', '爬山迷路天又开始黑', '上班睡过头迟到两个小时', '点外卖回家发现漏了餐具', '在安静会议室肚子突然咕咕叫', '借了朋友钱但对方一直忘记还'],
+          en: ['missing the last subway stop', 'spilling coffee in the office', 'stuck in an elevator with your boss', 'forgetting to mute on Zoom', 'stepping in gum on the sidewalk', 'ordering way too much at all-you-can-eat', 'getting a terrible haircut', 'phone blasting audio in a quiet library', 'tapping a stranger’s shoulder by mistake', 'spilling curry on a white shirt', 'Wi-Fi dying mid-ranked game', 'forgetting your partner’s birthday', 'dodging aggressive street salespeople', 'getting lost hiking at dusk', 'oversleeping two hours past work', 'delivery arriving with no utensils', 'loud stomach growl in a silent meeting', 'reminding a friend who owes you money']
+        }
+      },
+      trend: {
+        tag: { tc: '字數與潮流', sc: '字数与潮流', en: 'Word Limit' },
+        templates: {
+          tc: [
+            (x) => `兩個字嘅「${x}」`,
+            (x) => `三個字嘅「${x}」`,
+            (x) => `四個字嘅「${x}」`,
+            (x) => `日常生活中最常見嘅「${x}」`
+          ],
+          sc: [
+            (x) => `两个字的“${x}”`,
+            (x) => `三个字的“${x}”`,
+            (x) => `四个字的“${x}”`,
+            (x) => `日常生活中最常见的“${x}”`
+          ],
+          en: [
+            (x) => `A 1-word "${x}"`,
+            (x) => `A 2-word "${x}"`,
+            (x) => `A 3-word "${x}"`,
+            (x) => `A popular "${x}" everyone knows`
+          ]
+        },
+        items: {
+          tc: ['水果', '國家或城市名', '超級市場買到嘅飲品', '動物', '職業', '香港巴士路線目的地／地區', '成語', '早餐食物', '打邊爐配料', '糖水／甜品', '手機 App', '家電用品', '運動項目', '顏色配物件', '快餐店餐牌食物', '文具', '樂器', '旅遊景點'],
+          sc: ['水果', '国家或城市名', '超市买到的饮品', '动物', '职业', '地铁站或城市地标', '成语', '早餐食物', '火锅配料', '甜品', '手机 App', '家电用品', '运动项目', '颜色加物品', '快餐店菜单食物', '文具', '乐器', '旅游景点'],
+          en: ['fruit', 'country or city', 'supermarket drink', 'animal', 'job title', 'famous landmark', 'idiom or phrase', 'breakfast food', 'hotpot ingredient', 'dessert', 'mobile app', 'home appliance', 'sport', 'clothing item', 'fast-food menu item', 'stationery item', 'musical instrument', 'tourist attraction']
+        }
+      }
+    };
+
+    function getWordChainQuestion(cat, index, lang) {
+      const core = coreQuestionBank[cat];
+      if (index < core.length) {
+        return {
+          tag: core[index].tag[lang],
+          text: core[index][lang]
+        };
+      }
+
+      const offset = index - core.length;
+      const exp = categoryExpansion[cat];
+      const templates = exp.templates[lang];
+      const items = exp.items[lang];
+
+      const tIdx = offset % templates.length;
+      const itemIdx = Math.floor(offset / templates.length) % items.length;
+
+      return {
+        tag: exp.tag[lang],
+        text: templates[tIdx](items[itemIdx])
+      };
+    }
+
+    // 初始化頁面
+    window.addEventListener('DOMContentLoaded', () => {
+      setLanguage('tc');
+      selectTimerMode('countdown');
+      selectDuration(45);
+      selectCategory('gossip');
+    });
+  </script>
+</body>
+</html>
